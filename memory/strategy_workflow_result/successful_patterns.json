@@ -1,0 +1,1056 @@
+[
+  {
+    "pattern_id": "success_pattern_higher_moment_regime_001",
+    "name": "close_slope_with_tail_filter_252",
+    "region": {
+      "region_id": "successful_higher_moment_regime_24dd7f14",
+      "region_name": "higher_moment_regime",
+      "region_type": "successful",
+      "signature": {
+        "fields": [
+          "close",
+          "returns"
+        ],
+        "operators_required": [
+          "Abs",
+          "Add",
+          "Delay"
+        ],
+        "operators_observed": [
+          "Abs",
+          "Add",
+          "Delay",
+          "Div",
+          "Kurt",
+          "Mul",
+          "Slope",
+          "ZScore"
+        ],
+        "template": "Delay(ZScore(Mul(Slope({close_field}, {window}), Div(1, Add(Abs(Kurt({returns_field}, {window})), 0.000001)))), 1)",
+        "structure": "factor using skewness or kurtosis to detect distributional regimes"
+      }
+    },
+    "template": "Delay(ZScore(Mul(Slope({close_field}, {window}), Div(1, Add(Abs(Kurt({returns_field}, {window})), 0.000001)))), 1)",
+    "formula": "Delay(ZScore(Mul(Slope(close, 200), Div(1, Add(Abs(Kurt(returns, 252)), 0.000001)))), 1)",
+    "operators": [
+      "Abs",
+      "Add",
+      "Delay",
+      "Div",
+      "Kurt",
+      "Mul",
+      "Slope",
+      "ZScore"
+    ],
+    "fields": [
+      "close",
+      "returns"
+    ],
+    "components": [
+      "Slope(close, 200)",
+      "Kurt(returns, 252)"
+    ],
+    "success_basis": "forward_2y_absolute_ic_first",
+    "evidence_tags": [],
+    "confidence": "strong_abs_ic_confirmed",
+    "evidence": {
+      "train_ic": null,
+      "valid_ic": 0.02848,
+      "oos_ic": 0.02848,
+      "test_ic": 0.02848,
+      "test_abs_ic": 0.02848,
+      "test_icir": 0.089109,
+      "test_abs_icir": 0.089109,
+      "max_corr": 0.0,
+      "persistent_high_ic_years": null
+    },
+    "mutation_hints": [
+      "mutate structure before retesting; avoid exact neighbor formulas"
+    ],
+    "writer": "deterministic_fallback",
+    "status_recomputed_at_utc": "2026-06-22T01:18:08.755719+00:00",
+    "status_recompute_rule": "rebuilt after removing correlation rejection gate"
+  },
+  {
+    "pattern_id": "success_pattern_price_volume_interaction_002",
+    "name": "trend_quality_with_volume_median_confirmation",
+    "region": {
+      "region_id": "successful_price_volume_interaction_42169d11",
+      "region_name": "price_volume_interaction",
+      "region_type": "successful",
+      "signature": {
+        "fields": [
+          "close",
+          "volume"
+        ],
+        "operators_required": [
+          "Add",
+          "Delay",
+          "Delta"
+        ],
+        "operators_observed": [
+          "Add",
+          "Delay",
+          "Delta",
+          "Div",
+          "Med",
+          "Mul",
+          "Std",
+          "ZScore"
+        ],
+        "template": "Delay(ZScore(Mul(Div(Delta({close_field}, {window}), Add(Std({close_field}, {window}), 0.000001)), Med({volume_field}, {window}))), 1)",
+        "structure": "interaction or divergence between price movement and volume movement"
+      }
+    },
+    "template": "Delay(ZScore(Mul(Div(Delta({close_field}, {window}), Add(Std({close_field}, {window}), 0.000001)), Med({volume_field}, {window}))), 1)",
+    "formula": "Delay(ZScore(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), Med(volume, 60))), 1)",
+    "operators": [
+      "Add",
+      "Delay",
+      "Delta",
+      "Div",
+      "Med",
+      "Mul",
+      "Std",
+      "ZScore"
+    ],
+    "fields": [
+      "close",
+      "volume"
+    ],
+    "components": [
+      "Delta(close, 200)"
+    ],
+    "success_basis": "forward_2y_absolute_ic_first",
+    "evidence_tags": [],
+    "confidence": "strong_abs_ic_confirmed",
+    "evidence": {
+      "train_ic": null,
+      "valid_ic": 0.027736,
+      "oos_ic": 0.027736,
+      "test_ic": 0.027736,
+      "test_abs_ic": 0.027736,
+      "test_icir": 0.135417,
+      "test_abs_icir": 0.135417,
+      "max_corr": 0.86969,
+      "persistent_high_ic_years": null
+    },
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "combine volume signal with price/range confirmation before admission"
+    ],
+    "writer": "deterministic_fallback",
+    "status_recomputed_at_utc": "2026-06-22T01:18:08.755725+00:00",
+    "status_recompute_rule": "rebuilt after removing correlation rejection gate"
+  },
+  {
+    "pattern_id": "success_pattern_plain_return_rank_003",
+    "name": "trend_quality_with_return_ema_confirmation",
+    "region": {
+      "region_id": "successful_plain_return_rank_bf389201",
+      "region_name": "plain_return_rank",
+      "region_type": "successful",
+      "signature": {
+        "fields": [
+          "close",
+          "returns"
+        ],
+        "operators_required": [
+          "Add",
+          "Delay",
+          "Delta"
+        ],
+        "operators_observed": [
+          "Add",
+          "Delay",
+          "Delta",
+          "Div",
+          "EMA",
+          "Mul",
+          "Std",
+          "ZScore"
+        ],
+        "template": "Delay(ZScore(Mul(Div(Delta({close_field}, {window}), Add(Std({close_field}, {window}), 0.000001)), EMA({returns_field}, {window}))), 1)",
+        "structure": "ranked raw or lightly transformed returns without enough orthogonal context"
+      }
+    },
+    "template": "Delay(ZScore(Mul(Div(Delta({close_field}, {window}), Add(Std({close_field}, {window}), 0.000001)), EMA({returns_field}, {window}))), 1)",
+    "formula": "Delay(ZScore(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), EMA(returns, 60))), 1)",
+    "operators": [
+      "Add",
+      "Delay",
+      "Delta",
+      "Div",
+      "EMA",
+      "Mul",
+      "Std",
+      "ZScore"
+    ],
+    "fields": [
+      "close",
+      "returns"
+    ],
+    "components": [
+      "Delta(close, 200)"
+    ],
+    "success_basis": "forward_2y_absolute_ic_first",
+    "evidence_tags": [],
+    "confidence": "forward_2y_abs_ic_confirmed",
+    "evidence": {
+      "train_ic": null,
+      "valid_ic": 0.026432,
+      "oos_ic": null,
+      "test_ic": null,
+      "test_abs_ic": 0.026432,
+      "test_icir": 0.122339,
+      "test_abs_icir": 0.122339,
+      "max_corr": 0.495923,
+      "persistent_high_ic_years": null
+    },
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "add volume, volatility, or range-position confirmation instead of only changing window"
+    ],
+    "writer": "deterministic_fallback",
+    "ai_include_area": "Include a return-volatility context that is tempered by a median-based stabilizer. Keep the structure centered on return behavior plus a separate smoothing or filtering layer.",
+    "ai_advice_writer": "ai",
+    "status_recomputed_at_utc": "2026-06-22T01:18:08.755726+00:00",
+    "status_recompute_rule": "rebuilt after removing correlation rejection gate"
+  },
+  {
+    "pattern_id": "success_pattern_plain_return_rank_004",
+    "name": "new_formula_sector_neutral_return_stability",
+    "region": {
+      "region_id": "successful_plain_return_rank_401002d4",
+      "region_name": "plain_return_rank",
+      "region_type": "successful",
+      "signature": {
+        "fields": [
+          "returns"
+        ],
+        "operators_required": [
+          "Add",
+          "Delay",
+          "Div"
+        ],
+        "operators_observed": [
+          "Add",
+          "Delay",
+          "Div",
+          "NeutralizeSector",
+          "Std",
+          "ZScore"
+        ],
+        "template": "Delay(ZScore(NeutralizeSector(Div(1, Add(Std({returns_field}, {window}), 0.000001)), sector_map)), 1)",
+        "structure": "ranked raw or lightly transformed returns without enough orthogonal context"
+      }
+    },
+    "template": "Delay(ZScore(NeutralizeSector(Div(1, Add(Std({returns_field}, {window}), 0.000001)), sector_map)), 1)",
+    "formula": "Delay(ZScore(NeutralizeSector(Div(1, Add(Std(returns, 60), 0.000001)), sector_map)), 1)",
+    "operators": [
+      "Add",
+      "Delay",
+      "Div",
+      "NeutralizeSector",
+      "Std",
+      "ZScore"
+    ],
+    "fields": [
+      "returns"
+    ],
+    "components": [
+      "Std(returns, 60)"
+    ],
+    "success_basis": "forward_2y_absolute_ic_first",
+    "evidence_tags": [],
+    "confidence": "strong_abs_ic_confirmed",
+    "evidence": {
+      "train_ic": null,
+      "valid_ic": 0.025594,
+      "oos_ic": 0.025594,
+      "test_ic": 0.025594,
+      "test_abs_ic": 0.025594,
+      "test_icir": 0.083419,
+      "test_abs_icir": 0.083419,
+      "max_corr": 0.689721,
+      "persistent_high_ic_years": null
+    },
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "add volume, volatility, or range-position confirmation instead of only changing window"
+    ],
+    "writer": "deterministic_fallback",
+    "status_recomputed_at_utc": "2026-06-22T01:18:08.755727+00:00",
+    "status_recompute_rule": "rebuilt after removing correlation rejection gate"
+  },
+  {
+    "pattern_id": "success_pattern_price_momentum_reversal_005",
+    "name": "trend_quality_with_median_price_confirmation",
+    "region": {
+      "region_id": "successful_price_momentum_reversal_773a0a7b",
+      "region_name": "price_momentum_reversal",
+      "region_type": "successful",
+      "signature": {
+        "fields": [
+          "close"
+        ],
+        "operators_required": [
+          "Abs",
+          "Add",
+          "Delay"
+        ],
+        "operators_observed": [
+          "Abs",
+          "Add",
+          "Delay",
+          "Delta",
+          "Div",
+          "Med",
+          "Mul",
+          "Std",
+          "ZScore"
+        ],
+        "template": "Delay(ZScore(Mul(Div(Delta({close_field}, {window}), Add(Std({close_field}, {window}), 0.000001)), Div(1, Add(Abs(Med({close_field}, {window})), 0.000001)))), 1)",
+        "structure": "price move versus delayed price over a single horizon"
+      }
+    },
+    "template": "Delay(ZScore(Mul(Div(Delta({close_field}, {window}), Add(Std({close_field}, {window}), 0.000001)), Div(1, Add(Abs(Med({close_field}, {window})), 0.000001)))), 1)",
+    "formula": "Delay(ZScore(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), Div(1, Add(Abs(Med(close, 60)), 0.000001)))), 1)",
+    "operators": [
+      "Abs",
+      "Add",
+      "Delay",
+      "Delta",
+      "Div",
+      "Med",
+      "Mul",
+      "Std",
+      "ZScore"
+    ],
+    "fields": [
+      "close"
+    ],
+    "components": [
+      "Delta(close, 200)"
+    ],
+    "success_basis": "forward_2y_absolute_ic_first",
+    "evidence_tags": [],
+    "confidence": "strong_abs_ic_confirmed",
+    "evidence": {
+      "train_ic": null,
+      "valid_ic": 0.025349,
+      "oos_ic": 0.025349,
+      "test_ic": 0.025349,
+      "test_abs_ic": 0.025349,
+      "test_icir": 0.119093,
+      "test_abs_icir": 0.119093,
+      "max_corr": 0.636365,
+      "persistent_high_ic_years": null
+    },
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "add volume, volatility, or range-position confirmation instead of only changing window"
+    ],
+    "writer": "deterministic_fallback",
+    "status_recomputed_at_utc": "2026-06-22T01:18:08.755728+00:00",
+    "status_recompute_rule": "rebuilt after removing correlation rejection gate"
+  },
+  {
+    "pattern_id": "success_pattern_amount_efficiency_006",
+    "name": "liquidity_stability_with_volatility_filter_60",
+    "region": {
+      "region_id": "successful_amount_efficiency_42a8e776",
+      "region_name": "amount_efficiency",
+      "region_type": "successful",
+      "signature": {
+        "fields": [
+          "returns",
+          "dollar_volume"
+        ],
+        "operators_required": [
+          "Add",
+          "Delay",
+          "Div"
+        ],
+        "operators_observed": [
+          "Add",
+          "Delay",
+          "Div",
+          "Mean",
+          "Mul",
+          "Std",
+          "ZScore"
+        ],
+        "template": "Delay(ZScore(Mul(Div(Mean({dollar_volume_field}, {window}), Add(Std({dollar_volume_field}, {window}), 0.000001)), Div(1, Add(Std({returns_field}, {window}), 0.000001)))), 1)",
+        "structure": "return or price move scaled by traded dollar amount"
+      }
+    },
+    "template": "Delay(ZScore(Mul(Div(Mean({dollar_volume_field}, {window}), Add(Std({dollar_volume_field}, {window}), 0.000001)), Div(1, Add(Std({returns_field}, {window}), 0.000001)))), 1)",
+    "formula": "Delay(ZScore(Mul(Div(Mean(dollar_volume, 60), Add(Std(dollar_volume, 60), 0.000001)), Div(1, Add(Std(returns, 60), 0.000001)))), 1)",
+    "operators": [
+      "Add",
+      "Delay",
+      "Div",
+      "Mean",
+      "Mul",
+      "Std",
+      "ZScore"
+    ],
+    "fields": [
+      "returns",
+      "dollar_volume"
+    ],
+    "components": [
+      "Std(returns, 60)"
+    ],
+    "success_basis": "forward_2y_absolute_ic_first",
+    "evidence_tags": [],
+    "confidence": "strong_abs_ic_confirmed",
+    "evidence": {
+      "train_ic": null,
+      "valid_ic": 0.022841,
+      "oos_ic": 0.022841,
+      "test_ic": 0.022841,
+      "test_abs_ic": 0.022841,
+      "test_icir": 0.081214,
+      "test_abs_icir": 0.081214,
+      "max_corr": 0.491057,
+      "persistent_high_ic_years": null
+    },
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "writer": "deterministic_fallback",
+    "status_recomputed_at_utc": "2026-06-22T01:18:08.755729+00:00",
+    "status_recompute_rule": "rebuilt after removing correlation rejection gate"
+  },
+  {
+    "pattern_id": "success_pattern_trend_regression_adaptive_007",
+    "name": "volatility_regime_with_sector_neutral_trend",
+    "region": {
+      "region_id": "successful_trend_regression_adaptive_1c0132d3",
+      "region_name": "trend_regression_adaptive",
+      "region_type": "successful",
+      "signature": {
+        "fields": [
+          "close",
+          "returns"
+        ],
+        "operators_required": [
+          "Add",
+          "Delay",
+          "Div"
+        ],
+        "operators_observed": [
+          "Add",
+          "Delay",
+          "Div",
+          "Mul",
+          "NeutralizeSector",
+          "Slope",
+          "Std",
+          "ZScore"
+        ],
+        "template": "Delay(ZScore(NeutralizeSector(Mul(Div(Std({returns_field}, {window}), Add(Std({returns_field}, {window}), 0.000001)), Slope({close_field}, {window})), sector_map)), 1)",
+        "structure": "factor using regression trend reliability, slope, or residuals"
+      }
+    },
+    "template": "Delay(ZScore(NeutralizeSector(Mul(Div(Std({returns_field}, {window}), Add(Std({returns_field}, {window}), 0.000001)), Slope({close_field}, {window})), sector_map)), 1)",
+    "formula": "Delay(ZScore(NeutralizeSector(Mul(Div(Std(returns, 60), Add(Std(returns, 252), 0.000001)), Slope(close, 200)), sector_map)), 1)",
+    "operators": [
+      "Add",
+      "Delay",
+      "Div",
+      "Mul",
+      "NeutralizeSector",
+      "Slope",
+      "Std",
+      "ZScore"
+    ],
+    "fields": [
+      "close",
+      "returns"
+    ],
+    "components": [
+      "Slope(close, 200)",
+      "Std(returns, 60)",
+      "Std(returns, 252)"
+    ],
+    "success_basis": "forward_2y_absolute_ic_first",
+    "evidence_tags": [],
+    "confidence": "strong_abs_ic_confirmed",
+    "evidence": {
+      "train_ic": null,
+      "valid_ic": 0.0223,
+      "oos_ic": 0.0223,
+      "test_ic": 0.0223,
+      "test_abs_ic": 0.0223,
+      "test_icir": 0.083566,
+      "test_abs_icir": 0.083566,
+      "max_corr": 0.0,
+      "persistent_high_ic_years": null
+    },
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows"
+    ],
+    "writer": "deterministic_fallback",
+    "status_recomputed_at_utc": "2026-06-22T01:18:08.755729+00:00",
+    "status_recompute_rule": "rebuilt after removing correlation rejection gate"
+  },
+  {
+    "pattern_id": "success_pattern_trend_regression_adaptive_008",
+    "name": "range_spread_with_sector_neutral_slope",
+    "region": {
+      "region_id": "successful_trend_regression_adaptive_b24d0697",
+      "region_name": "trend_regression_adaptive",
+      "region_type": "successful",
+      "signature": {
+        "fields": [
+          "high",
+          "low",
+          "close"
+        ],
+        "operators_required": [
+          "Add",
+          "Delay",
+          "Div"
+        ],
+        "operators_observed": [
+          "Add",
+          "Delay",
+          "Div",
+          "Mul",
+          "NeutralizeSector",
+          "Slope",
+          "Std",
+          "Sub",
+          "ZScore"
+        ],
+        "template": "Delay(ZScore(NeutralizeSector(Mul(Div(Sub({high_field}, {low_field}), Add(Std({close_field}, {window}), 0.000001)), Slope({close_field}, {window})), sector_map)), 1)",
+        "structure": "factor using regression trend reliability, slope, or residuals"
+      }
+    },
+    "template": "Delay(ZScore(NeutralizeSector(Mul(Div(Sub({high_field}, {low_field}), Add(Std({close_field}, {window}), 0.000001)), Slope({close_field}, {window})), sector_map)), 1)",
+    "formula": "Delay(ZScore(NeutralizeSector(Mul(Div(Sub(high, low), Add(Std(close, 200), 0.000001)), Slope(close, 200)), sector_map)), 1)",
+    "operators": [
+      "Add",
+      "Delay",
+      "Div",
+      "Mul",
+      "NeutralizeSector",
+      "Slope",
+      "Std",
+      "Sub",
+      "ZScore"
+    ],
+    "fields": [
+      "high",
+      "low",
+      "close"
+    ],
+    "components": [
+      "Slope(close, 200)"
+    ],
+    "success_basis": "forward_2y_absolute_ic_first",
+    "evidence_tags": [],
+    "confidence": "strong_abs_ic_confirmed",
+    "evidence": {
+      "train_ic": null,
+      "valid_ic": 0.022142,
+      "oos_ic": 0.022142,
+      "test_ic": 0.022142,
+      "test_abs_ic": 0.022142,
+      "test_icir": 0.090918,
+      "test_abs_icir": 0.090918,
+      "max_corr": 0.509957,
+      "persistent_high_ic_years": null
+    },
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows"
+    ],
+    "writer": "deterministic_fallback",
+    "status_recomputed_at_utc": "2026-06-22T01:18:08.755730+00:00",
+    "status_recompute_rule": "rebuilt after removing correlation rejection gate"
+  },
+  {
+    "pattern_id": "success_pattern_trend_regression_adaptive_009",
+    "name": "price_smoothness_with_ema_volume_confirmation",
+    "region": {
+      "region_id": "successful_trend_regression_adaptive_3a79d0f3",
+      "region_name": "trend_regression_adaptive",
+      "region_type": "successful",
+      "signature": {
+        "fields": [
+          "close",
+          "volume"
+        ],
+        "operators_required": [
+          "Delay",
+          "EMA",
+          "Mul"
+        ],
+        "operators_observed": [
+          "Delay",
+          "EMA",
+          "Mul",
+          "Rsquare",
+          "ZScore"
+        ],
+        "template": "Delay(ZScore(Mul(Rsquare({close_field}, {window}), EMA({volume_field}, {window}))), 1)",
+        "structure": "factor using regression trend reliability, slope, or residuals"
+      }
+    },
+    "template": "Delay(ZScore(Mul(Rsquare({close_field}, {window}), EMA({volume_field}, {window}))), 1)",
+    "formula": "Delay(ZScore(Mul(Rsquare(close, 200), EMA(volume, 60))), 1)",
+    "operators": [
+      "Delay",
+      "EMA",
+      "Mul",
+      "Rsquare",
+      "ZScore"
+    ],
+    "fields": [
+      "close",
+      "volume"
+    ],
+    "components": [
+      "Rsquare(close, 200)"
+    ],
+    "success_basis": "forward_2y_absolute_ic_first",
+    "evidence_tags": [],
+    "confidence": "strong_abs_ic_confirmed",
+    "evidence": {
+      "train_ic": null,
+      "valid_ic": 0.021952,
+      "oos_ic": 0.021952,
+      "test_ic": 0.021952,
+      "test_abs_ic": 0.021952,
+      "test_icir": 0.224099,
+      "test_abs_icir": 0.224099,
+      "max_corr": 0.759526,
+      "persistent_high_ic_years": null
+    },
+    "mutation_hints": [
+      "combine volume signal with price/range confirmation before admission"
+    ],
+    "writer": "deterministic_fallback",
+    "status_recomputed_at_utc": "2026-06-22T01:18:08.755731+00:00",
+    "status_recompute_rule": "rebuilt after removing correlation rejection gate"
+  },
+  {
+    "pattern_id": "success_pattern_plain_return_rank_010",
+    "name": "volatility_of_volatility_with_median_price_confirmation",
+    "region": {
+      "region_id": "successful_plain_return_rank_bba2210d",
+      "region_name": "plain_return_rank",
+      "region_type": "successful",
+      "signature": {
+        "fields": [
+          "close",
+          "returns"
+        ],
+        "operators_required": [
+          "Delay",
+          "Med",
+          "Mul"
+        ],
+        "operators_observed": [
+          "Delay",
+          "Med",
+          "Mul",
+          "Std",
+          "ZScore"
+        ],
+        "template": "Delay(ZScore(Mul(Std(Std({returns_field}, {window}), {window}), Med({close_field}, {window}))), 1)",
+        "structure": "ranked raw or lightly transformed returns without enough orthogonal context"
+      }
+    },
+    "template": "Delay(ZScore(Mul(Std(Std({returns_field}, {window}), {window}), Med({close_field}, {window}))), 1)",
+    "formula": "Delay(ZScore(Mul(Std(Std(returns, 20), 200), Med(close, 60))), 1)",
+    "operators": [
+      "Delay",
+      "Med",
+      "Mul",
+      "Std",
+      "ZScore"
+    ],
+    "fields": [
+      "close",
+      "returns"
+    ],
+    "components": [
+      "Std(returns, 20)"
+    ],
+    "success_basis": "forward_2y_absolute_ic_first",
+    "evidence_tags": [],
+    "confidence": "forward_2y_abs_ic_confirmed",
+    "evidence": {
+      "train_ic": null,
+      "valid_ic": -0.020292,
+      "oos_ic": null,
+      "test_ic": null,
+      "test_abs_ic": 0.020292,
+      "test_icir": -0.107257,
+      "test_abs_icir": 0.107257,
+      "max_corr": 0.703809,
+      "persistent_high_ic_years": null
+    },
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "add volume, volatility, or range-position confirmation instead of only changing window"
+    ],
+    "writer": "deterministic_fallback",
+    "status_recomputed_at_utc": "2026-06-22T01:18:08.755731+00:00",
+    "status_recompute_rule": "rebuilt after removing correlation rejection gate"
+  },
+  {
+    "pattern_id": "success_pattern_price_volume_interaction_011",
+    "name": "trend_quality_with_volume_smoothness_confirmation",
+    "region": {
+      "region_id": "successful_price_volume_interaction_29f86def",
+      "region_name": "price_volume_interaction",
+      "region_type": "successful",
+      "signature": {
+        "fields": [
+          "close",
+          "volume"
+        ],
+        "operators_required": [
+          "Add",
+          "Delay",
+          "Delta"
+        ],
+        "operators_observed": [
+          "Add",
+          "Delay",
+          "Delta",
+          "Div",
+          "EMA",
+          "Mul",
+          "Std",
+          "ZScore"
+        ],
+        "template": "Delay(ZScore(Mul(Div(Delta({close_field}, {window}), Add(Std({close_field}, {window}), 0.000001)), EMA({volume_field}, {window}))), 1)",
+        "structure": "interaction or divergence between price movement and volume movement"
+      }
+    },
+    "template": "Delay(ZScore(Mul(Div(Delta({close_field}, {window}), Add(Std({close_field}, {window}), 0.000001)), EMA({volume_field}, {window}))), 1)",
+    "formula": "Delay(ZScore(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), EMA(volume, 60))), 1)",
+    "operators": [
+      "Add",
+      "Delay",
+      "Delta",
+      "Div",
+      "EMA",
+      "Mul",
+      "Std",
+      "ZScore"
+    ],
+    "fields": [
+      "close",
+      "volume"
+    ],
+    "components": [
+      "Delta(close, 200)"
+    ],
+    "success_basis": "forward_2y_absolute_ic_first",
+    "evidence_tags": [],
+    "confidence": "strong_abs_ic_confirmed",
+    "evidence": {
+      "train_ic": null,
+      "valid_ic": 0.018919,
+      "oos_ic": 0.018919,
+      "test_ic": 0.018919,
+      "test_abs_ic": 0.018919,
+      "test_icir": 0.099767,
+      "test_abs_icir": 0.099767,
+      "max_corr": 0.384606,
+      "persistent_high_ic_years": null
+    },
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "combine volume signal with price/range confirmation before admission"
+    ],
+    "writer": "deterministic_fallback",
+    "status_recomputed_at_utc": "2026-06-22T01:18:08.755732+00:00",
+    "status_recompute_rule": "rebuilt after removing correlation rejection gate"
+  },
+  {
+    "pattern_id": "success_pattern_amount_efficiency_012",
+    "name": "watchlist_gap_reversal_refined",
+    "region": {
+      "region_id": "successful_amount_efficiency_f451aad7",
+      "region_name": "amount_efficiency",
+      "region_type": "successful",
+      "signature": {
+        "fields": [
+          "open",
+          "close",
+          "dollar_volume"
+        ],
+        "operators_required": [
+          "Add",
+          "Delay",
+          "Div"
+        ],
+        "operators_observed": [
+          "Add",
+          "Delay",
+          "Div",
+          "Mean",
+          "Mul",
+          "Neg",
+          "Std",
+          "Sub",
+          "ZScore"
+        ],
+        "template": "Delay(ZScore(Mul(Neg(Div(Sub({open_field}, Delay({close_field}, 1)), Add(Std({close_field}, {window}), 0.000001))), Div(Mean({dollar_volume_field}, {window}), Add(Std({dollar_volume_field}, {window}), 0.000001)))), 1)",
+        "structure": "return or price move scaled by traded dollar amount"
+      }
+    },
+    "template": "Delay(ZScore(Mul(Neg(Div(Sub({open_field}, Delay({close_field}, 1)), Add(Std({close_field}, {window}), 0.000001))), Div(Mean({dollar_volume_field}, {window}), Add(Std({dollar_volume_field}, {window}), 0.000001)))), 1)",
+    "formula": "Delay(ZScore(Mul(Neg(Div(Sub(open, Delay(close, 1)), Add(Std(close, 20), 0.000001))), Div(Mean(dollar_volume, 20), Add(Std(dollar_volume, 20), 0.000001)))), 1)",
+    "operators": [
+      "Add",
+      "Delay",
+      "Div",
+      "Mean",
+      "Mul",
+      "Neg",
+      "Std",
+      "Sub",
+      "ZScore"
+    ],
+    "fields": [
+      "open",
+      "close",
+      "dollar_volume"
+    ],
+    "components": [],
+    "success_basis": "forward_2y_absolute_ic_first",
+    "evidence_tags": [],
+    "confidence": "strong_abs_ic_confirmed",
+    "evidence": {
+      "train_ic": null,
+      "valid_ic": -0.015965,
+      "oos_ic": -0.015965,
+      "test_ic": -0.015965,
+      "test_abs_ic": 0.015965,
+      "test_icir": -0.127278,
+      "test_abs_icir": 0.127278,
+      "max_corr": 0.905225,
+      "persistent_high_ic_years": null
+    },
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "writer": "deterministic_fallback",
+    "status_recomputed_at_utc": "2026-06-22T01:18:08.755732+00:00",
+    "status_recompute_rule": "rebuilt after removing correlation rejection gate"
+  },
+  {
+    "pattern_id": "success_pattern_range_position_013",
+    "name": "repair_seed_close_to_range_rank",
+    "region": {
+      "region_id": "successful_range_position_2c35d984",
+      "region_name": "range_position",
+      "region_type": "successful",
+      "signature": {
+        "fields": [
+          "high",
+          "low",
+          "close"
+        ],
+        "operators_required": [
+          "Add",
+          "Delay",
+          "Div"
+        ],
+        "operators_observed": [
+          "Add",
+          "Delay",
+          "Div",
+          "Sub",
+          "TsRank",
+          "ZScore"
+        ],
+        "template": "Delay(ZScore(TsRank(Div(Sub({close_field}, {low_field}), Add(Sub({high_field}, {low_field}), 0.000001)), {window})), 1)",
+        "structure": "close/open position inside high-low candle range"
+      }
+    },
+    "template": "Delay(ZScore(TsRank(Div(Sub({close_field}, {low_field}), Add(Sub({high_field}, {low_field}), 0.000001)), {window})), 1)",
+    "formula": "Delay(ZScore(TsRank(Div(Sub(close, low), Add(Sub(high, low), 0.000001)), 20)), 1)",
+    "operators": [
+      "Add",
+      "Delay",
+      "Div",
+      "Sub",
+      "TsRank",
+      "ZScore"
+    ],
+    "fields": [
+      "high",
+      "low",
+      "close"
+    ],
+    "components": [
+      "Div(Sub(close, low), Add(Sub(high, low), 0.000001))"
+    ],
+    "success_basis": "forward_2y_absolute_ic_first",
+    "evidence_tags": [],
+    "confidence": "strong_abs_ic_confirmed",
+    "evidence": {
+      "train_ic": null,
+      "valid_ic": -0.015004,
+      "oos_ic": -0.015004,
+      "test_ic": -0.015004,
+      "test_abs_ic": 0.015004,
+      "test_icir": -0.129939,
+      "test_abs_icir": 0.129939,
+      "max_corr": 0.0,
+      "persistent_high_ic_years": null
+    },
+    "mutation_hints": [
+      "mutate structure before retesting; avoid exact neighbor formulas"
+    ],
+    "writer": "deterministic_fallback",
+    "status_recomputed_at_utc": "2026-06-22T01:18:08.755733+00:00",
+    "status_recompute_rule": "rebuilt after removing correlation rejection gate"
+  },
+  {
+    "pattern_id": "success_pattern_volume_relative_014",
+    "name": "liquidity_stability_with_volatility_penalty_200",
+    "region": {
+      "region_id": "successful_volume_relative_dc8685f0",
+      "region_name": "volume_relative",
+      "region_type": "successful",
+      "signature": {
+        "fields": [
+          "returns",
+          "volume"
+        ],
+        "operators_required": [
+          "Add",
+          "Delay",
+          "Div"
+        ],
+        "operators_observed": [
+          "Add",
+          "Delay",
+          "Div",
+          "Mean",
+          "Mul",
+          "Std",
+          "ZScore"
+        ],
+        "template": "Delay(ZScore(Mul(Div(Mean({volume_field}, {window}), Add(Std({volume_field}, {window}), 0.000001)), Div(1, Add(Std({returns_field}, {window}), 0.000001)))), 1)",
+        "structure": "volume relative to its own time-series baseline"
+      }
+    },
+    "template": "Delay(ZScore(Mul(Div(Mean({volume_field}, {window}), Add(Std({volume_field}, {window}), 0.000001)), Div(1, Add(Std({returns_field}, {window}), 0.000001)))), 1)",
+    "formula": "Delay(ZScore(Mul(Div(Mean(volume, 60), Add(Std(volume, 60), 0.000001)), Div(1, Add(Std(returns, 200), 0.000001)))), 1)",
+    "operators": [
+      "Add",
+      "Delay",
+      "Div",
+      "Mean",
+      "Mul",
+      "Std",
+      "ZScore"
+    ],
+    "fields": [
+      "returns",
+      "volume"
+    ],
+    "components": [
+      "Std(returns, 200)"
+    ],
+    "success_basis": "forward_2y_absolute_ic_first",
+    "evidence_tags": [],
+    "confidence": "strong_abs_ic_confirmed",
+    "evidence": {
+      "train_ic": null,
+      "valid_ic": -0.014978,
+      "oos_ic": -0.014978,
+      "test_ic": -0.014978,
+      "test_abs_ic": 0.014978,
+      "test_icir": -0.060476,
+      "test_abs_icir": 0.060476,
+      "max_corr": 0.363843,
+      "persistent_high_ic_years": null
+    },
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med",
+      "combine volume signal with price/range confirmation before admission"
+    ],
+    "writer": "deterministic_fallback",
+    "ai_include_area": "Include a volume-baseline component and pair it with an independent return-stability context. Keep liquidity participation and the stabilizing context clearly separated.",
+    "ai_advice_writer": "ai",
+    "status_recomputed_at_utc": "2026-06-22T01:18:08.755734+00:00",
+    "status_recompute_rule": "rebuilt after removing correlation rejection gate"
+  },
+  {
+    "pattern_id": "success_pattern_price_momentum_reversal_015",
+    "name": "delayed_price_reversion_10",
+    "region": {
+      "region_id": "successful_price_momentum_reversal_ae175d44",
+      "region_name": "price_momentum_reversal",
+      "region_type": "successful",
+      "signature": {
+        "fields": [
+          "close"
+        ],
+        "operators_required": [
+          "Delay",
+          "Delta",
+          "Neg"
+        ],
+        "operators_observed": [
+          "Delay",
+          "Delta",
+          "Neg",
+          "ZScore"
+        ],
+        "template": "Delay(Neg(ZScore(Delta({close_field}, {window}))), 1)",
+        "structure": "price move versus delayed price over a single horizon"
+      }
+    },
+    "template": "Delay(Neg(ZScore(Delta({close_field}, {window}))), 1)",
+    "formula": "Delay(Neg(ZScore(Delta(close, 10))), 1)",
+    "operators": [
+      "Delay",
+      "Delta",
+      "Neg",
+      "ZScore"
+    ],
+    "fields": [
+      "close"
+    ],
+    "components": [
+      "Delta(close, 10)"
+    ],
+    "success_basis": "forward_2y_absolute_ic_first",
+    "evidence_tags": [],
+    "confidence": "strong_abs_ic_confirmed",
+    "evidence": {
+      "train_ic": null,
+      "valid_ic": 0.014976,
+      "oos_ic": 0.014976,
+      "test_ic": 0.014976,
+      "test_abs_ic": 0.014976,
+      "test_icir": 0.107222,
+      "test_abs_icir": 0.107222,
+      "max_corr": 0.0,
+      "persistent_high_ic_years": null
+    },
+    "mutation_hints": [
+      "add volume, volatility, or range-position confirmation instead of only changing window"
+    ],
+    "writer": "deterministic_fallback",
+    "status_recomputed_at_utc": "2026-06-22T01:18:08.755735+00:00",
+    "status_recompute_rule": "rebuilt after removing correlation rejection gate"
+  }
+]

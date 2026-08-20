@@ -1,0 +1,3 @@
+n_iterations: 20
+batch_size: 50
+target_library_size: 30

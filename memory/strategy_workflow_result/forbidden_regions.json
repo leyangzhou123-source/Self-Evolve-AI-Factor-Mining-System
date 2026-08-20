@@ -1,0 +1,2693 @@
+[
+  {
+    "region_id": "forbidden_family_trend_quality",
+    "region_name": "trend_quality",
+    "family": "trend_quality",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low",
+        "open",
+        "returns",
+        "volume"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "CsRank",
+        "Delay",
+        "Delta",
+        "Div"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 68,
+      "n_rejected": 68,
+      "n_negative_ic": 30,
+      "n_weak_abs_ic": 39,
+      "mean_test_abs_ic": 0.007139,
+      "mean_signed_ic": 0.002015,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 29,
+        "forward_2y_abs_ic_below_reject_threshold": 22,
+        "high_correlation": 14
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Mul(Div(Delta({close_field}, {window}), Add(Std({close_field}, {window}), 0.000001)), Slope({close_f..."
+    ],
+    "example_count": 68,
+    "hint": "forbidden_family:trend_quality; 68 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone trend_quality formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone trend_quality variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_stability",
+    "region_name": "stability",
+    "family": "stability",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "dollar_volume",
+        "high",
+        "low",
+        "open",
+        "returns",
+        "volume"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "CsRank",
+        "Delay",
+        "Div",
+        "EMA"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 62,
+      "n_rejected": 62,
+      "n_negative_ic": 21,
+      "n_weak_abs_ic": 47,
+      "mean_test_abs_ic": 0.004904,
+      "mean_signed_ic": 0.002613,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 30,
+        "duplicate_lower_abs_ic": 23,
+        "high_correlation": 6
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Div(Rsquare({returns_field}, {window}), Add(Std({returns_field}, {window}), 0.000001)), Neg(Div(Sub(..."
+    ],
+    "example_count": 62,
+    "hint": "forbidden_family:stability; 62 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone stability formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone stability variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_range_trend",
+    "region_name": "range_trend",
+    "family": "range_trend",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "dollar_volume",
+        "high",
+        "low",
+        "returns",
+        "volume"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "CsRank",
+        "Delay",
+        "Div",
+        "EMA"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 57,
+      "n_rejected": 57,
+      "n_negative_ic": 24,
+      "n_weak_abs_ic": 48,
+      "mean_test_abs_ic": 0.003808,
+      "mean_signed_ic": 0.001695,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 27,
+        "duplicate_lower_abs_ic": 22,
+        "high_correlation": 8
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Div(Sub({high_field}, {low_field}), Add(Std({close_field}, {window}), 0.000001)), Div(1, Add(Abs(Ske..."
+    ],
+    "example_count": 57,
+    "hint": "forbidden_family:range_trend; 57 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone range_trend formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone range_trend variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_gap_reversal",
+    "region_name": "gap_reversal",
+    "family": "gap_reversal",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "dollar_volume",
+        "high",
+        "low",
+        "open",
+        "returns",
+        "volume"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "Delay",
+        "Div",
+        "EMA",
+        "Kurt"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 45,
+      "n_rejected": 45,
+      "n_negative_ic": 10,
+      "n_weak_abs_ic": 29,
+      "mean_test_abs_ic": 0.005778,
+      "mean_signed_ic": 0.001845,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 18,
+        "forward_2y_abs_ic_below_reject_threshold": 13,
+        "high_correlation": 10
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Neg(Div(Sub({open_field}, Delay({close_field}, 1)), Add(Std({close_field}, {window}), 0.000001))), D..."
+    ],
+    "example_count": 45,
+    "hint": "forbidden_family:gap_reversal; 45 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone gap_reversal formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone gap_reversal variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_volatility_regime",
+    "region_name": "volatility_regime",
+    "family": "volatility_regime",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low",
+        "open",
+        "returns",
+        "volume"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "CsRank",
+        "Delay",
+        "Delta",
+        "Div"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 34,
+      "n_rejected": 34,
+      "n_negative_ic": 11,
+      "n_weak_abs_ic": 31,
+      "mean_test_abs_ic": 0.003931,
+      "mean_signed_ic": 0.001901,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 16,
+        "duplicate_lower_abs_ic": 12,
+        "missing_forward_2y_abs_ic": 6
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Div(Std({returns_field}, {window}), Add(Std({returns_field}, {window}), 0.000001)), Slope({close_fie..."
+    ],
+    "example_count": 34,
+    "hint": "forbidden_family:volatility_regime; 34 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone volatility_regime formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try ZScore or Winsorize before ranking to reduce outlier sensitivity"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone volatility_regime variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_liquidity",
+    "region_name": "liquidity",
+    "family": "liquidity",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "dollar_volume",
+        "returns",
+        "volume"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "CsRank",
+        "Delay",
+        "Delta",
+        "Div"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 33,
+      "n_rejected": 33,
+      "n_negative_ic": 23,
+      "n_weak_abs_ic": 27,
+      "mean_test_abs_ic": 0.003905,
+      "mean_signed_ic": -0.002775,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 24,
+        "duplicate_lower_abs_ic": 8,
+        "high_correlation": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Div(Mean({dollar_volume_field}, {window}), Add(Std({dollar_volume_field}, {window}), 0.000001)), Div..."
+    ],
+    "example_count": 33,
+    "hint": "forbidden_family:liquidity; 33 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone liquidity formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone liquidity variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_liquidity_trend_quality",
+    "region_name": "liquidity_trend_quality",
+    "family": "liquidity_trend_quality",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "dollar_volume",
+        "open",
+        "returns",
+        "volume"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "CsRank",
+        "Delay",
+        "Div",
+        "EMA"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 32,
+      "n_rejected": 32,
+      "n_negative_ic": 12,
+      "n_weak_abs_ic": 23,
+      "mean_test_abs_ic": 0.005047,
+      "mean_signed_ic": 0.002686,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 20,
+        "forward_2y_abs_ic_below_reject_threshold": 6,
+        "missing_forward_2y_abs_ic": 4
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Div(Mean({dollar_volume_field}, {window}), Add(Std({dollar_volume_field}, {window}), 0.000001)), Rsq..."
+    ],
+    "example_count": 32,
+    "hint": "forbidden_family:liquidity_trend_quality; 32 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone liquidity_trend_quality formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone liquidity_trend_quality variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_volatility",
+    "region_name": "volatility",
+    "family": "volatility",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low",
+        "open",
+        "returns"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "CsRank",
+        "Delay",
+        "Div",
+        "EMA"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 26,
+      "n_rejected": 26,
+      "n_negative_ic": 15,
+      "n_weak_abs_ic": 12,
+      "mean_test_abs_ic": 0.007099,
+      "mean_signed_ic": -0.003411,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 14,
+        "high_correlation": 5,
+        "forward_2y_abs_ic_below_reject_threshold": 4
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Std(Std({returns_field}, {window}), {window}), Rsquare({returns_field}, {window}))), 1)"
+    ],
+    "example_count": 26,
+    "hint": "forbidden_family:volatility; 26 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone volatility formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone volatility variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_candle_structure",
+    "region_name": "candle_structure",
+    "family": "candle_structure",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low",
+        "open",
+        "returns"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "Delay",
+        "Div",
+        "Max2",
+        "Min2"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 19,
+      "n_rejected": 19,
+      "n_negative_ic": 13,
+      "n_weak_abs_ic": 17,
+      "mean_test_abs_ic": 0.002487,
+      "mean_signed_ic": -0.001578,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 12,
+        "duplicate_lower_abs_ic": 6,
+        "high_correlation": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Div(Sub({close_field}, {open_field}), Add(Abs(Sub({high_field}, {low_field})), 0.000001)), Div(1, Ad..."
+    ],
+    "example_count": 19,
+    "hint": "forbidden_family:candle_structure; 19 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone candle_structure formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone candle_structure variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_cross_sectional_price",
+    "region_name": "cross_sectional_price",
+    "family": "cross_sectional_price",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low",
+        "open",
+        "returns"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "CsRank",
+        "Delay",
+        "Delta",
+        "Div"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 17,
+      "n_rejected": 17,
+      "n_negative_ic": 6,
+      "n_weak_abs_ic": 14,
+      "mean_test_abs_ic": 0.00412,
+      "mean_signed_ic": 0.002426,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 6,
+        "duplicate_lower_abs_ic": 5,
+        "high_correlation": 3
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(CsRank(Div(Sub({close_field}, {open_field}), Add(Abs({open_field}), 0.000001))), Div(1, Add(Std({ret..."
+    ],
+    "example_count": 17,
+    "hint": "forbidden_family:cross_sectional_price; 17 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone cross_sectional_price formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try ZScore or Winsorize before ranking to reduce outlier sensitivity"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone cross_sectional_price variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_range_volatility",
+    "region_name": "range_volatility",
+    "family": "range_volatility",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low",
+        "open",
+        "returns"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "Delay",
+        "Delta",
+        "Div",
+        "Med"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 17,
+      "n_rejected": 17,
+      "n_negative_ic": 13,
+      "n_weak_abs_ic": 10,
+      "mean_test_abs_ic": 0.005561,
+      "mean_signed_ic": -0.004793,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 10,
+        "forward_2y_abs_ic_below_reject_threshold": 4,
+        "high_correlation": 2
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Div(Sub({high_field}, {low_field}), Add(Std({returns_field}, {window}), 0.000001))), 1)"
+    ],
+    "example_count": 17,
+    "hint": "forbidden_family:range_volatility; 17 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone range_volatility formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone range_volatility variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_gap_behavior",
+    "region_name": "gap_behavior",
+    "family": "gap_behavior",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low",
+        "open",
+        "returns",
+        "volume"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "CsRank",
+        "Delay",
+        "Delta",
+        "Div"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 13,
+      "n_rejected": 13,
+      "n_negative_ic": 7,
+      "n_weak_abs_ic": 10,
+      "mean_test_abs_ic": 0.003692,
+      "mean_signed_ic": -0.001993,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 8,
+        "duplicate_lower_abs_ic": 4,
+        "high_correlation": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Neg(Div(Sub({open_field}, Delay({close_field}, 1)), Add(Std({close_field}, {window}), 0.000001))), D..."
+    ],
+    "example_count": 13,
+    "hint": "forbidden_family:gap_behavior; 13 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone gap_behavior formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone gap_behavior variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_liquidity_volatility",
+    "region_name": "liquidity_volatility",
+    "family": "liquidity_volatility",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "dollar_volume",
+        "high",
+        "low",
+        "returns",
+        "volume"
+      ],
+      "operators_observed": [
+        "Add",
+        "CsRank",
+        "Delay",
+        "Delta",
+        "Div",
+        "Mean"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 11,
+      "n_rejected": 11,
+      "n_negative_ic": 6,
+      "n_weak_abs_ic": 8,
+      "mean_test_abs_ic": 0.003291,
+      "mean_signed_ic": 6.4e-05,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 6,
+        "high_correlation": 3,
+        "duplicate_lower_abs_ic": 2
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(CsRank({volume_field}), Div(1, Add(Std({returns_field}, {window}), 0.000001)))), 1)"
+    ],
+    "example_count": 11,
+    "hint": "forbidden_family:liquidity_volatility; 11 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone liquidity_volatility formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone liquidity_volatility variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_liquidity_range",
+    "region_name": "liquidity_range",
+    "family": "liquidity_range",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "dollar_volume",
+        "high",
+        "low",
+        "returns",
+        "volume"
+      ],
+      "operators_observed": [
+        "Add",
+        "Delay",
+        "Div",
+        "Mean",
+        "Mul",
+        "NeutralizeSector"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 9,
+      "n_rejected": 9,
+      "n_negative_ic": 7,
+      "n_weak_abs_ic": 8,
+      "mean_test_abs_ic": 0.003108,
+      "mean_signed_ic": -0.002344,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 5,
+        "forward_2y_abs_ic_below_reject_threshold": 4
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Div(Mean({dollar_volume_field}, {window}), Add(Std({dollar_volume_field}, {window}), 0.000001)), Div..."
+    ],
+    "example_count": 9,
+    "hint": "forbidden_family:liquidity_range; 9 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone liquidity_range formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone liquidity_range variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_momentum",
+    "region_name": "momentum",
+    "family": "momentum",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "returns"
+      ],
+      "operators_observed": [
+        "Delay",
+        "Delta",
+        "TsRank",
+        "ZScore"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 7,
+      "n_rejected": 7,
+      "n_negative_ic": 6,
+      "n_weak_abs_ic": 4,
+      "mean_test_abs_ic": 0.004511,
+      "mean_signed_ic": -0.001984,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 4,
+        "duplicate_lower_abs_ic": 2,
+        "high_correlation": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Delta({returns_field}, {window})), 1)"
+    ],
+    "example_count": 7,
+    "hint": "forbidden_family:momentum; 7 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone momentum formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "mutate structure before retesting; avoid exact neighbor formulas"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone momentum variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_range_breakout",
+    "region_name": "range_breakout",
+    "family": "range_breakout",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low",
+        "returns"
+      ],
+      "operators_observed": [
+        "Add",
+        "Delay",
+        "Delta",
+        "Div",
+        "Med",
+        "Mul"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 6,
+      "n_rejected": 6,
+      "n_negative_ic": 3,
+      "n_weak_abs_ic": 4,
+      "mean_test_abs_ic": 0.005809,
+      "mean_signed_ic": 0.002305,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 3,
+        "forward_2y_abs_ic_below_reject_threshold": 2,
+        "high_correlation": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(NeutralizeSector(Mul(Div(Sub({close_field}, TsMin({low_field}, {window})), Add(Sub(TsMax({high_field}, {..."
+    ],
+    "example_count": 6,
+    "hint": "forbidden_family:range_breakout; 6 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone range_breakout formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone range_breakout variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_range_position",
+    "region_name": "range_position",
+    "family": "range_position",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "Delay",
+        "Div",
+        "Neg",
+        "NeutralizeSector"
+      ],
+      "structure": "close/open position inside high-low candle range"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 6,
+      "n_rejected": 6,
+      "n_negative_ic": 4,
+      "n_weak_abs_ic": 2,
+      "mean_test_abs_ic": 0.010586,
+      "mean_signed_ic": -0.004078,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 4,
+        "forward_2y_abs_ic_below_reject_threshold": 2
+      }
+    },
+    "examples": [
+      "Delay(Delay(ZScore(Div(Sub({close_field}, {low_field}), Add(Sub({high_field}, {low_field}), 0.000001))), 2), 1)"
+    ],
+    "example_count": 6,
+    "hint": "forbidden_family:range_position; 6 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone range_position formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "mutate structure before retesting; avoid exact neighbor formulas"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid formulas that infer close/open position within the candle using open, high, low, and close together. Exclude direct range-position encodings that can be reproduced by shallow ranking or delayed z-scored price-placement transforms.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_range_position_complement",
+    "region_name": "range_position_complement",
+    "family": "range_position_complement",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low",
+        "returns"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "Delay",
+        "Div",
+        "Kurt",
+        "Mul"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 5,
+      "n_rejected": 5,
+      "n_negative_ic": 2,
+      "n_weak_abs_ic": 4,
+      "mean_test_abs_ic": 0.004122,
+      "mean_signed_ic": -0.000519,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 3,
+        "forward_2y_abs_ic_below_reject_threshold": 2
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Div(Sub({close_field}, {low_field}), Add(Sub({high_field}, {low_field}), 0.000001)), Div(1, Add(Std(..."
+    ],
+    "example_count": 5,
+    "hint": "forbidden_family:range_position_complement; 5 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone range_position_complement formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone range_position_complement variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_mean_reversion",
+    "region_name": "mean_reversion",
+    "family": "mean_reversion",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low",
+        "returns"
+      ],
+      "operators_observed": [
+        "Add",
+        "Delay",
+        "Div",
+        "Mean",
+        "Med",
+        "Mul"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 4,
+      "n_rejected": 4,
+      "n_negative_ic": 2,
+      "n_weak_abs_ic": 3,
+      "mean_test_abs_ic": 0.004321,
+      "mean_signed_ic": 0.001949,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 2,
+        "high_correlation": 1,
+        "forward_2y_abs_ic_below_reject_threshold": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Sub({close_field}, Div(Add({high_field}, {low_field}), 2))), 1)"
+    ],
+    "example_count": 4,
+    "hint": "forbidden_family:mean_reversion; 4 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone mean_reversion formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone mean_reversion variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_divergence",
+    "region_name": "divergence",
+    "family": "divergence",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "returns",
+        "volume"
+      ],
+      "operators_observed": [
+        "Add",
+        "Corr",
+        "Delay",
+        "Delta",
+        "Div",
+        "Mul"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 4,
+      "n_rejected": 4,
+      "n_negative_ic": 3,
+      "n_weak_abs_ic": 3,
+      "mean_test_abs_ic": 0.005135,
+      "mean_signed_ic": -0.004911,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 2,
+        "forward_2y_abs_ic_below_reject_threshold": 2
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Sub(ZScore(Delta({close_field}, {window})), ZScore(Delta({volume_field}, {window})))), 1)"
+    ],
+    "example_count": 4,
+    "hint": "forbidden_family:divergence; 4 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone divergence formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "combine volume signal with price/range confirmation before admission"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone divergence variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_liquidity_stability",
+    "region_name": "liquidity_stability",
+    "family": "liquidity_stability",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "dollar_volume",
+        "high",
+        "low",
+        "returns"
+      ],
+      "operators_observed": [
+        "Add",
+        "Delay",
+        "Div",
+        "Mean",
+        "Mul",
+        "NeutralizeSector"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 4,
+      "n_rejected": 4,
+      "n_negative_ic": 1,
+      "n_weak_abs_ic": 1,
+      "mean_test_abs_ic": 0.007971,
+      "mean_signed_ic": 0.004654,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 3,
+        "forward_2y_abs_ic_below_reject_threshold": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(NeutralizeSector(Mul(Div(Mean({dollar_volume_field}, {window}), Add(Std({dollar_volume_field}, {window})..."
+    ],
+    "example_count": 4,
+    "hint": "forbidden_family:liquidity_stability; 4 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone liquidity_stability formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone liquidity_stability variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_intraday",
+    "region_name": "intraday",
+    "family": "intraday",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low",
+        "open"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "CsRank",
+        "Delay",
+        "Div",
+        "Sub"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "multiple_rejected_family_members",
+      "negative_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 3,
+      "n_rejected": 3,
+      "n_negative_ic": 3,
+      "n_weak_abs_ic": 0,
+      "mean_test_abs_ic": 0.012092,
+      "mean_signed_ic": -0.012092,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 2,
+        "high_correlation": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Div(Sub({close_field}, {open_field}), Add(Abs(Sub({high_field}, {low_field})), 0.000001))), 1)"
+    ],
+    "example_count": 3,
+    "hint": "forbidden_family:intraday; 3 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone intraday formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try ZScore or Winsorize before ranking to reduce outlier sensitivity"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone intraday variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_distribution",
+    "region_name": "distribution",
+    "family": "distribution",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "returns"
+      ],
+      "operators_observed": [
+        "Add",
+        "Delay",
+        "Div",
+        "Mul",
+        "NeutralizeSector",
+        "Skew"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 2,
+      "n_rejected": 2,
+      "n_negative_ic": 0,
+      "n_weak_abs_ic": 2,
+      "mean_test_abs_ic": 0.000728,
+      "mean_signed_ic": 0.000728,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 2
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Skew({returns_field}, {window}), Div(1, Add(Std({returns_field}, {window}), 0.000001)))), 1)"
+    ],
+    "example_count": 2,
+    "hint": "forbidden_family:distribution; 2 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone distribution formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone distribution variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_range_structure",
+    "region_name": "range_structure",
+    "family": "range_structure",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low",
+        "open"
+      ],
+      "operators_observed": [
+        "Add",
+        "Delay",
+        "Div",
+        "Sub",
+        "ZScore"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 2,
+      "n_rejected": 2,
+      "n_negative_ic": 1,
+      "n_weak_abs_ic": 2,
+      "mean_test_abs_ic": 0.001696,
+      "mean_signed_ic": 0.000634,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 2
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Div(Sub({close_field}, {low_field}), Add(Sub({high_field}, {close_field}), 0.000001))), 1)"
+    ],
+    "example_count": 2,
+    "hint": "forbidden_family:range_structure; 2 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone range_structure formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "mutate structure before retesting; avoid exact neighbor formulas"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone range_structure variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_liquidity_efficiency",
+    "region_name": "liquidity_efficiency",
+    "family": "liquidity_efficiency",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "dollar_volume",
+        "volume"
+      ],
+      "operators_observed": [
+        "Add",
+        "Delay",
+        "Delta",
+        "Div",
+        "ZScore"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 2,
+      "n_rejected": 2,
+      "n_negative_ic": 1,
+      "n_weak_abs_ic": 2,
+      "mean_test_abs_ic": 0.00261,
+      "mean_signed_ic": -0.001531,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 2
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Div(Delta({close_field}, {window}), Add(ZScore({volume_field}), 0.000001))), 1)"
+    ],
+    "example_count": 2,
+    "hint": "forbidden_family:liquidity_efficiency; 2 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone liquidity_efficiency formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "combine volume signal with price/range confirmation before admission"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone liquidity_efficiency variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_price_momentum_complement",
+    "region_name": "price_momentum_complement",
+    "family": "price_momentum_complement",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low"
+      ],
+      "operators_observed": [
+        "Add",
+        "Delay",
+        "Div",
+        "Mul",
+        "Slope",
+        "Sub"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 2,
+      "n_rejected": 2,
+      "n_negative_ic": 1,
+      "n_weak_abs_ic": 1,
+      "mean_test_abs_ic": 0.005159,
+      "mean_signed_ic": 0.002713,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 1,
+        "forward_2y_abs_ic_below_reject_threshold": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(TsRank({close_field}, {window}), TsRank(Sub({high_field}, {low_field}), {window}))), 1)"
+    ],
+    "example_count": 2,
+    "hint": "forbidden_family:price_momentum_complement; 2 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone price_momentum_complement formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "mutate structure before retesting; avoid exact neighbor formulas"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone price_momentum_complement variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_cross_sectional_volatility",
+    "region_name": "cross_sectional_volatility",
+    "family": "cross_sectional_volatility",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "high",
+        "low",
+        "returns"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "CsRank",
+        "Delay",
+        "Div",
+        "Mul"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 2,
+      "n_rejected": 2,
+      "n_negative_ic": 1,
+      "n_weak_abs_ic": 1,
+      "mean_test_abs_ic": 0.005816,
+      "mean_signed_ic": -0.005816,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 1,
+        "missing_forward_2y_abs_ic": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(CsRank(Sub({high_field}, {low_field})), Div(1, Add(Std({returns_field}, {window}), 0.000001)))), 1)"
+    ],
+    "example_count": 2,
+    "hint": "forbidden_family:cross_sectional_volatility; 2 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone cross_sectional_volatility formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try ZScore or Winsorize before ranking to reduce outlier sensitivity"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone cross_sectional_volatility variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_price_level",
+    "region_name": "price_level",
+    "family": "price_level",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close"
+      ],
+      "operators_observed": [
+        "Delay",
+        "TsRank",
+        "ZScore"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "high_correlation",
+    "reason": "high_correlation",
+    "evidence_tags": [
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 2,
+      "n_rejected": 2,
+      "n_negative_ic": 2,
+      "n_weak_abs_ic": 1,
+      "mean_test_abs_ic": 0.007045,
+      "mean_signed_ic": -0.007045,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "high_correlation": 1,
+        "duplicate_lower_abs_ic": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(TsRank({close_field}, {window})), 1)"
+    ],
+    "example_count": 2,
+    "hint": "forbidden_family:price_level; 2 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone price_level formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "mutate structure before retesting; avoid exact neighbor formulas"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone price_level variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_gap_range",
+    "region_name": "gap_range",
+    "family": "gap_range",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low",
+        "open"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "Delay",
+        "Div",
+        "Sub",
+        "ZScore"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "high_correlation",
+    "reason": "high_correlation",
+    "evidence_tags": [
+      "negative_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 2,
+      "n_rejected": 2,
+      "n_negative_ic": 2,
+      "n_weak_abs_ic": 0,
+      "mean_test_abs_ic": 0.010229,
+      "mean_signed_ic": -0.010229,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "high_correlation": 1,
+        "duplicate_lower_abs_ic": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Add(Div(Sub({open_field}, Delay({close_field}, 1)), Add(Abs(Delay({close_field}, 1)), 0.000001)), Div(Su..."
+    ],
+    "example_count": 2,
+    "hint": "forbidden_family:gap_range; 2 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone gap_range formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "mutate structure before retesting; avoid exact neighbor formulas"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone gap_range variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_distribution_range",
+    "region_name": "distribution_range",
+    "family": "distribution_range",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "high",
+        "low",
+        "returns"
+      ],
+      "operators_observed": [
+        "Delay",
+        "Kurt",
+        "Mul",
+        "Sub",
+        "TsRank",
+        "ZScore"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 1,
+      "n_rejected": 1,
+      "n_negative_ic": 1,
+      "n_weak_abs_ic": 1,
+      "mean_test_abs_ic": 0.000563,
+      "mean_signed_ic": -0.000563,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Kurt({returns_field}, {window}), TsRank(Sub({high_field}, {low_field}), {window}))), 1)"
+    ],
+    "example_count": 1,
+    "hint": "forbidden_family:distribution_range; 1 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone distribution_range formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "mutate structure before retesting; avoid exact neighbor formulas"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone distribution_range variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_intraday_divergence",
+    "region_name": "intraday_divergence",
+    "family": "intraday_divergence",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "open",
+        "volume"
+      ],
+      "operators_observed": [
+        "Delay",
+        "Delta",
+        "Sub",
+        "TsRank",
+        "ZScore"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 1,
+      "n_rejected": 1,
+      "n_negative_ic": 1,
+      "n_weak_abs_ic": 1,
+      "mean_test_abs_ic": 0.001127,
+      "mean_signed_ic": -0.001127,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Sub(TsRank(Sub({close_field}, {open_field}), {window}), TsRank(Delta({volume_field}, {window}), {window}..."
+    ],
+    "example_count": 1,
+    "hint": "forbidden_family:intraday_divergence; 1 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone intraday_divergence formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "combine volume signal with price/range confirmation before admission"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone intraday_divergence variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_cross_sectional_range",
+    "region_name": "cross_sectional_range",
+    "family": "cross_sectional_range",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low"
+      ],
+      "operators_observed": [
+        "Add",
+        "CsRank",
+        "Delay",
+        "Div",
+        "Sub",
+        "ZScore"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 1,
+      "n_rejected": 1,
+      "n_negative_ic": 0,
+      "n_weak_abs_ic": 1,
+      "mean_test_abs_ic": 0.001202,
+      "mean_signed_ic": 0.001202,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(CsRank(Div(Sub({close_field}, {low_field}), Add(Sub({high_field}, {low_field}), 0.000001)))), 1)"
+    ],
+    "example_count": 1,
+    "hint": "forbidden_family:cross_sectional_range; 1 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone cross_sectional_range formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try ZScore or Winsorize before ranking to reduce outlier sensitivity"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone cross_sectional_range variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_range_liquidity",
+    "region_name": "range_liquidity",
+    "family": "range_liquidity",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "dollar_volume",
+        "high",
+        "low"
+      ],
+      "operators_observed": [
+        "Add",
+        "Delay",
+        "Div",
+        "Sub",
+        "ZScore"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 1,
+      "n_rejected": 1,
+      "n_negative_ic": 0,
+      "n_weak_abs_ic": 1,
+      "mean_test_abs_ic": 0.001418,
+      "mean_signed_ic": 0.001418,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Div(Div(Sub({close_field}, {low_field}), Add(Sub({high_field}, {low_field}), 0.000001)), Add(ZScore({dol..."
+    ],
+    "example_count": 1,
+    "hint": "forbidden_family:range_liquidity; 1 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone range_liquidity formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "mutate structure before retesting; avoid exact neighbor formulas"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone range_liquidity variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_gap_range_complement",
+    "region_name": "gap_range_complement",
+    "family": "gap_range_complement",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low",
+        "open"
+      ],
+      "operators_observed": [
+        "Add",
+        "Delay",
+        "Div",
+        "Std",
+        "Sub",
+        "ZScore"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 1,
+      "n_rejected": 1,
+      "n_negative_ic": 1,
+      "n_weak_abs_ic": 1,
+      "mean_test_abs_ic": 0.00148,
+      "mean_signed_ic": -0.00148,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Sub(Div(Sub({close_field}, {low_field}), Add(Sub({high_field}, {low_field}), 0.000001)), Div(Sub({open_f..."
+    ],
+    "example_count": 1,
+    "hint": "forbidden_family:gap_range_complement; 1 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone gap_range_complement formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone gap_range_complement variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_range_compression",
+    "region_name": "range_compression",
+    "family": "range_compression",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low"
+      ],
+      "operators_observed": [
+        "Add",
+        "Delay",
+        "Div",
+        "Mean",
+        "Mul",
+        "Neg"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 1,
+      "n_rejected": 1,
+      "n_negative_ic": 0,
+      "n_weak_abs_ic": 1,
+      "mean_test_abs_ic": 0.002149,
+      "mean_signed_ic": 0.002149,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Neg(Div(Sub(TsMax({high_field}, {window}), TsMin({low_field}, {window})), Add(Mean(Sub({high_field},..."
+    ],
+    "example_count": 1,
+    "hint": "forbidden_family:range_compression; 1 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone range_compression formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone range_compression variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_distribution_regime",
+    "region_name": "distribution_regime",
+    "family": "distribution_regime",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "returns"
+      ],
+      "operators_observed": [
+        "Add",
+        "Delay",
+        "Div",
+        "Mul",
+        "Skew",
+        "Std"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 1,
+      "n_rejected": 1,
+      "n_negative_ic": 0,
+      "n_weak_abs_ic": 1,
+      "mean_test_abs_ic": 0.003583,
+      "mean_signed_ic": 0.003583,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Skew({returns_field}, {window}), Div(1, Add(Std({returns_field}, {window}), 0.000001)))), 1)"
+    ],
+    "example_count": 1,
+    "hint": "forbidden_family:distribution_regime; 1 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone distribution_regime formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone distribution_regime variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_intraday_price",
+    "region_name": "intraday_price",
+    "family": "intraday_price",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "open"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "Delay",
+        "Div",
+        "Sub",
+        "ZScore"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 1,
+      "n_rejected": 1,
+      "n_negative_ic": 0,
+      "n_weak_abs_ic": 1,
+      "mean_test_abs_ic": 0.003899,
+      "mean_signed_ic": 0.003899,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Div(Sub({close_field}, {open_field}), Add(Abs({open_field}), 0.000001))), 1)"
+    ],
+    "example_count": 1,
+    "hint": "forbidden_family:intraday_price; 1 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone intraday_price formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "mutate structure before retesting; avoid exact neighbor formulas"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone intraday_price variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_intraday_trend",
+    "region_name": "intraday_trend",
+    "family": "intraday_trend",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "open",
+        "returns"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "Delay",
+        "Div",
+        "Mul",
+        "Slope"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 1,
+      "n_rejected": 1,
+      "n_negative_ic": 1,
+      "n_weak_abs_ic": 1,
+      "mean_test_abs_ic": 0.004347,
+      "mean_signed_ic": -0.004347,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Div(Sub({close_field}, {open_field}), Add(Abs({open_field}), 0.000001)), Slope({returns_field}, {win..."
+    ],
+    "example_count": 1,
+    "hint": "forbidden_family:intraday_trend; 1 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone intraday_trend formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "mutate structure before retesting; avoid exact neighbor formulas"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone intraday_trend variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_liquidity_gap",
+    "region_name": "liquidity_gap",
+    "family": "liquidity_gap",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "dollar_volume",
+        "open"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "Delay",
+        "Delta",
+        "Div",
+        "Mul"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "forward_2y_abs_ic_below_reject_threshold",
+    "reason": "forward_2y_abs_ic_below_reject_threshold",
+    "evidence_tags": [
+      "negative_ic_observed",
+      "weak_abs_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 1,
+      "n_rejected": 1,
+      "n_negative_ic": 1,
+      "n_weak_abs_ic": 1,
+      "mean_test_abs_ic": 0.004447,
+      "mean_signed_ic": -0.004447,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "forward_2y_abs_ic_below_reject_threshold": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Div(Delta({dollar_volume_field}, {window}), Add(Std({dollar_volume_field}, {window}), 0.000001)), Di..."
+    ],
+    "example_count": 1,
+    "hint": "forbidden_family:liquidity_gap; 1 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone liquidity_gap formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone liquidity_gap variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_intraday_liquidity",
+    "region_name": "intraday_liquidity",
+    "family": "intraday_liquidity",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "dollar_volume",
+        "open"
+      ],
+      "operators_observed": [
+        "Abs",
+        "Add",
+        "Delay",
+        "Div",
+        "Mean",
+        "Mul"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [],
+    "evidence": {
+      "n_tested": 1,
+      "n_rejected": 1,
+      "n_negative_ic": 0,
+      "n_weak_abs_ic": 0,
+      "mean_test_abs_ic": 0.007506,
+      "mean_signed_ic": 0.007506,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Div(Sub({close_field}, {open_field}), Add(Abs({open_field}), 0.000001)), Div(Mean({dollar_volume_fie..."
+    ],
+    "example_count": 1,
+    "hint": "forbidden_family:intraday_liquidity; 1 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone intraday_liquidity formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone intraday_liquidity variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_intraday_efficiency",
+    "region_name": "intraday_efficiency",
+    "family": "intraday_efficiency",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "high",
+        "low",
+        "open"
+      ],
+      "operators_observed": [
+        "Add",
+        "Delay",
+        "Div",
+        "Sub",
+        "ZScore"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [],
+    "evidence": {
+      "n_tested": 1,
+      "n_rejected": 1,
+      "n_negative_ic": 0,
+      "n_weak_abs_ic": 0,
+      "mean_test_abs_ic": 0.008157,
+      "mean_signed_ic": 0.008157,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Div(Sub({close_field}, {open_field}), Add(Sub({high_field}, {low_field}), 0.000001))), 1)"
+    ],
+    "example_count": 1,
+    "hint": "forbidden_family:intraday_efficiency; 1 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone intraday_efficiency formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "mutate structure before retesting; avoid exact neighbor formulas"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone intraday_efficiency variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_regime_aware_trend",
+    "region_name": "regime_aware_trend",
+    "family": "regime_aware_trend",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "returns"
+      ],
+      "operators_observed": [
+        "Add",
+        "Delay",
+        "Delta",
+        "Div",
+        "Greater",
+        "IfElse"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "high_correlation",
+    "reason": "high_correlation",
+    "evidence_tags": [],
+    "evidence": {
+      "n_tested": 1,
+      "n_rejected": 1,
+      "n_negative_ic": 0,
+      "n_weak_abs_ic": 0,
+      "mean_test_abs_ic": 0.009155,
+      "mean_signed_ic": 0.009155,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "high_correlation": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(IfElse(Greater(Std({returns_field}, {window}), Mean(Std({returns_field}, {window}), {window})), Mul(Div(..."
+    ],
+    "example_count": 1,
+    "hint": "forbidden_family:regime_aware_trend; 1 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone regime_aware_trend formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone regime_aware_trend variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_risk_adjusted_momentum",
+    "region_name": "risk_adjusted_momentum",
+    "family": "risk_adjusted_momentum",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "returns"
+      ],
+      "operators_observed": [
+        "Add",
+        "Delay",
+        "Delta",
+        "Div",
+        "Std",
+        "ZScore"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "negative_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 1,
+      "n_rejected": 1,
+      "n_negative_ic": 1,
+      "n_weak_abs_ic": 0,
+      "mean_test_abs_ic": 0.012621,
+      "mean_signed_ic": -0.012621,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Div(Delta({returns_field}, {window}), Add(Std({returns_field}, {window}), 0.000001))), 1)"
+    ],
+    "example_count": 1,
+    "hint": "forbidden_family:risk_adjusted_momentum; 1 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone risk_adjusted_momentum formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone risk_adjusted_momentum variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_trend_liquidity",
+    "region_name": "trend_liquidity",
+    "family": "trend_liquidity",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close",
+        "dollar_volume"
+      ],
+      "operators_observed": [
+        "Add",
+        "Delay",
+        "Delta",
+        "Div",
+        "Mean",
+        "Mul"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [
+      "negative_ic_observed"
+    ],
+    "evidence": {
+      "n_tested": 1,
+      "n_rejected": 1,
+      "n_negative_ic": 1,
+      "n_weak_abs_ic": 0,
+      "mean_test_abs_ic": 0.014794,
+      "mean_signed_ic": -0.014794,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 1
+      }
+    },
+    "examples": [
+      "Delay(ZScore(Mul(Delta({close_field}, {window}), Div(Mean({dollar_volume_field}, {window}), Add(Std({dollar_volume_fi..."
+    ],
+    "example_count": 1,
+    "hint": "forbidden_family:trend_liquidity; 1 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone trend_liquidity formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "try parallel dispersion operators Skew or Kurt when complexity allows",
+      "try parallel smoothing operators EMA, WMA, or Med"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone trend_liquidity variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  },
+  {
+    "region_id": "forbidden_family_reversal",
+    "region_name": "reversal",
+    "family": "reversal",
+    "status": "forbidden",
+    "writer": "deterministic_family_grouping",
+    "definition": {
+      "fields": [
+        "close"
+      ],
+      "operators_observed": [
+        "Delay",
+        "Delta",
+        "Neg",
+        "ZScore"
+      ],
+      "structure": "formula neighborhood inferred from shared fields and operators"
+    },
+    "failure_mode": "duplicate_lower_abs_ic",
+    "reason": "duplicate_lower_abs_ic",
+    "evidence_tags": [],
+    "evidence": {
+      "n_tested": 1,
+      "n_rejected": 1,
+      "n_negative_ic": 0,
+      "n_weak_abs_ic": 0,
+      "mean_test_abs_ic": 0.014976,
+      "mean_signed_ic": 0.014976,
+      "persistent_low_ic_years": null,
+      "top_failure_modes": {
+        "duplicate_lower_abs_ic": 1
+      }
+    },
+    "examples": [
+      "Delay(Neg(ZScore(Delta({close_field}, {window}))), 1)"
+    ],
+    "example_count": 1,
+    "hint": "forbidden_family:reversal; 1 rejected or weak variants observed; avoid shallow variants unless structurally different",
+    "avoid_hints": [
+      "avoid standalone reversal formulas when they only change windows, signs, or wrappers",
+      "require a different economic component, orthogonal field confirmation, neutralization, or regime gate before retesting this family"
+    ],
+    "mutation_hints": [
+      "mutate structure before retesting; avoid exact neighbor formulas"
+    ],
+    "allowed_escape_routes": [
+      "add orthogonal field confirmation"
+    ],
+    "ai_avoid_area": "Avoid shallow standalone reversal variants unless they add orthogonal confirmation, neutralization, or a regime gate.",
+    "ai_advice_writer": "ai"
+  }
+]

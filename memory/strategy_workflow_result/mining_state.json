@@ -1,0 +1,23 @@
+{
+  "updated_at_utc": "2026-06-22T01:18:08.760597+00:00",
+  "n_candidates": 81,
+  "n_admitted": 75,
+  "n_admitted_core": 75,
+  "n_conditional_core": 0,
+  "n_watchlist": 86,
+  "n_regime_watchlist": 0,
+  "n_rejected": 359,
+  "library_size": 520,
+  "train_ic_threshold": 0.0,
+  "valid_ic_threshold": 0.01,
+  "corr_threshold": 0.75,
+  "best_factor": "trend_quality_with_return_ema_confirmation",
+  "current_complexity_level": 4,
+  "top_operator": "Delta",
+  "top_family": "volatility",
+  "writer": "deterministic",
+  "status_recompute_rule": "correlation_record_only_abs_ic_status_update",
+  "successful_patterns_rebuilt": 15,
+  "forbidden_regions_removed_after_status_update": 17,
+  "forbidden_regions_remaining": 152
+}

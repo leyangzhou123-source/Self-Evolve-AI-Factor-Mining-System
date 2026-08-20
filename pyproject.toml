@@ -1,0 +1,10 @@
+[project]
+name = "ai-factor-mining"
+version = "0.1.0"
+description = "AI-guided symbolic factor mining with rolling IC validation and compact memory."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+

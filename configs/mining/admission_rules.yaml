@@ -1,0 +1,3 @@
+ic_threshold: 0.02
+corr_threshold: 0.7
+replacement_margin: 0.01

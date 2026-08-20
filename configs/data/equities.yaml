@@ -1,0 +1,4 @@
+path: data/processed/equities_top200_liquidity_20y.parquet
+type: parquet
+symbols: []
+fields: [open, high, low, close, volume, returns, dollar_volume]

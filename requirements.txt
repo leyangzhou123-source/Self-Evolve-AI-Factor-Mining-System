@@ -1,0 +1,6 @@
+numpy
+pandas
+PyYAML
+pytest
+pyarrow
+yfinance

@@ -1,0 +1,106 @@
+fields:
+  price:
+    - open
+    - high
+    - low
+    - close
+    - returns
+  liquidity:
+    - volume
+    - dollar_volume
+    - vwap
+    - amt
+
+windows:
+  intraday_like:
+    - 3
+    - 5
+    - 6
+    - 9
+    - 12
+    - 18
+    - 24
+    - 48
+  daily:
+    - 10
+    - 20
+    - 60
+    - 200
+    - 252
+
+operators:
+  arithmetic:
+    - Add
+    - Sub
+    - Mul
+    - Div
+    - Neg
+    - Abs
+    - Log
+    - Log1p
+    - SignedPower
+    - Sign
+    - Min2
+    - Max2
+  time_series:
+    - Delay
+    - Delta
+    - Mean
+    - Std
+    - TsMin
+    - TsMax
+    - TsRank
+    - TsArgMax
+    - SMA
+    - EMA
+    - WMA
+    - Med
+  statistics:
+    - Corr
+    - Cov
+    - Skew
+    - Kurt
+  regression:
+    - Slope
+    - Rsquare
+    - Resi
+  cross_sectional:
+    - CsRank
+    - ZScore
+    - Winsorize
+    - NeutralizeSector
+  logical:
+    - IfElse
+    - Greater
+    - Less
+    - Eq
+    - And
+    - Or
+
+generation_layers:
+  raw_transform:
+    description: Apply arithmetic and time-series transforms to market fields.
+    examples:
+      - Delta(close, 20)
+      - Div(volume, Mean(volume, 20))
+      - Sub(close, EMA(close, 12))
+  normalization:
+    description: Stabilize scale and reduce outlier impact.
+    examples:
+      - CsRank(raw_signal)
+      - ZScore(raw_signal)
+      - Winsorize(raw_signal)
+  interaction:
+    description: Combine price, volume, volatility, and liquidity effects.
+    examples:
+      - Mul(CsRank(Delta(close, 3)), CsRank(Div(volume, EMA(volume, 12))))
+      - Sub(CsRank(Delta(volume, 6)), CsRank(Delta(close, 6)))
+  regime_logic:
+    description: Switch formula behavior under volatility, skewness, trend, or liquidity regimes.
+    examples:
+      - IfElse(Greater(Std(returns, 12), Mean(Std(returns, 12), 48)), Neg(CsRank(Delta(close, 3))), Neg(CsRank(returns)))
+      - IfElse(Greater(Rsquare(close, 24), 0.6), Neg(CsRank(Slope(close, 12))), Neg(TsRank(returns, 24)))
+  neutralization:
+    description: Remove sector bias after the raw signal is formed.
+    examples:
+      - NeutralizeSector(CsRank(raw_signal), sector_map)

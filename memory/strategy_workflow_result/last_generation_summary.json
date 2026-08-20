@@ -1,0 +1,18 @@
+{
+  "updated_at_utc": "2026-06-21T23:53:07.492621+00:00",
+  "n_generated": 63,
+  "n_memory_seeded": 0,
+  "n_exploration": 0,
+  "generation_buckets": {
+    "new_formula": 20,
+    "crowded_region_complement": 13,
+    "successful_pattern_mutation": 16,
+    "watchlist_repair": 14
+  },
+  "top_family": "trend_quality",
+  "successful_patterns_seen": 7,
+  "forbidden_regions_seen": 159,
+  "region_correlations_seen": 5185,
+  "generated_candidates_seen": 22,
+  "complexity_level": 6
+}

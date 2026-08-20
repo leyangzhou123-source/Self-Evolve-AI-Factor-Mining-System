@@ -1,0 +1,569 @@
+[
+  {
+    "name": "gap_reversal_with_range_expansion_confirmation",
+    "formula": "Delay(ZScore(Mul(Neg(Div(Sub(open, Delay(close, 1)), Add(Std(close, 20), 0.000001))), TsRank(Sub(high, low), 60))), 1)",
+    "family": "gap_reversal",
+    "rationale": "Reversed opening gaps are supported by relative range expansion to reduce false reversals.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 4
+  },
+  {
+    "name": "price_smoothness_with_volume_stability",
+    "formula": "Delay(ZScore(Mul(Rsquare(close, 200), Div(Mean(volume, 60), Add(Std(volume, 60), 0.000001)))), 1)",
+    "family": "stability",
+    "rationale": "Smooth price behavior is paired with stable trading activity to favor orderly names.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 4
+  },
+  {
+    "name": "cross_sectional_trend_strength_with_tail_filter",
+    "formula": "Delay(ZScore(Mul(CsRank(Delta(close, 200)), Div(1, Add(Abs(Kurt(returns, 252)), 0.000001)))), 1)",
+    "family": "cross_sectional_price",
+    "rationale": "Cross-sectional trend strength is tempered by a tail-risk filter to avoid unstable momentum names.",
+    "source": "openai_crowded_region_complement",
+    "generation_bucket": "crowded_region_complement",
+    "complexity_level": 4
+  },
+  {
+    "name": "liquidity_stability_with_range_expansion",
+    "formula": "Delay(ZScore(Mul(Div(Mean(dollar_volume, 60), Add(Std(dollar_volume, 60), 0.000001)), TsRank(Sub(high, low), 60))), 1)",
+    "family": "liquidity_volatility",
+    "rationale": "Stable liquidity is combined with range expansion to capture active names with consistent participation.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 4
+  },
+  {
+    "name": "trend_quality_with_median_return_filter",
+    "formula": "Delay(ZScore(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), Div(1, Add(Abs(Med(returns, 60)), 0.000001)))), 1)",
+    "family": "trend_quality",
+    "rationale": "Long-horizon trend is kept only when the median recent return environment remains stable.",
+    "source": "openai_crowded_region_complement",
+    "generation_bucket": "crowded_region_complement",
+    "complexity_level": 4
+  },
+  {
+    "name": "range_midpoint_deviation_with_volume_smoothness",
+    "formula": "Delay(ZScore(Mul(Div(Sub(close, Div(Add(high, low), 2)), Add(Std(returns, 60), 0.000001)), EMA(volume, 60))), 1)",
+    "family": "range_trend",
+    "rationale": "Midpoint deviation is confirmed by smoothed volume participation to diversify the range signal.",
+    "source": "openai_successful_pattern_mutation",
+    "generation_bucket": "successful_pattern_mutation",
+    "complexity_level": 4
+  },
+  {
+    "name": "trend_quality_with_returns_rsquare_filter",
+    "formula": "Delay(ZScore(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), Rsquare(returns, 200))), 1)",
+    "family": "trend_quality",
+    "rationale": "Trend strength is supported by the explanatory power of the recent return path.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 4
+  },
+  {
+    "name": "gap_reversal_with_close_smoothness_confirmation",
+    "formula": "Delay(ZScore(Mul(Neg(Div(Sub(open, Delay(close, 1)), Add(Std(close, 20), 0.000001))), Rsquare(close, 200))), 1)",
+    "family": "gap_reversal",
+    "rationale": "Reversed gaps are accepted only when the broader price path is smooth enough to support the move.",
+    "source": "openai_watchlist_repair",
+    "generation_bucket": "watchlist_repair",
+    "complexity_level": 4
+  },
+  {
+    "name": "price_smoothness_with_slope_confirmation",
+    "formula": "Delay(ZScore(Mul(Rsquare(close, 200), Slope(close, 200))), 1)",
+    "family": "stability",
+    "rationale": "Smooth prices are combined with directional slope to distinguish orderly trends from flat stability.",
+    "source": "openai_successful_pattern_mutation",
+    "generation_bucket": "successful_pattern_mutation",
+    "complexity_level": 4
+  },
+  {
+    "name": "liquidity_trend_with_volume_slope_confirmation",
+    "formula": "Delay(ZScore(Mul(Div(Mean(dollar_volume, 60), Add(Std(dollar_volume, 60), 0.000001)), Slope(volume, 60))), 1)",
+    "family": "liquidity_trend_quality",
+    "rationale": "Stable turnover is paired with the slope of volume to capture improving participation without direct scaling.",
+    "source": "openai_watchlist_repair",
+    "generation_bucket": "watchlist_repair",
+    "complexity_level": 4
+  },
+  {
+    "name": "cross_sectional_range_expansion_with_volatility_penalty",
+    "formula": "Delay(ZScore(Mul(CsRank(Sub(high, low)), Div(1, Add(Std(returns, 20), 0.000001)))), 1)",
+    "family": "cross_sectional_volatility",
+    "rationale": "Cross-sectional range expansion is penalized by short-term volatility to improve signal selectivity.",
+    "source": "openai_crowded_region_complement",
+    "generation_bucket": "crowded_region_complement",
+    "complexity_level": 2
+  },
+  {
+    "name": "trend_quality_with_close_wma_confirmation",
+    "formula": "Delay(ZScore(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), WMA(close, 60))), 1)",
+    "family": "trend_quality",
+    "rationale": "Long-horizon trend is confirmed by a weighted price baseline rather than a raw momentum comparison.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 4
+  },
+  {
+    "name": "volatility_of_volatility_with_return_slope",
+    "formula": "Delay(ZScore(Mul(Std(Std(returns, 20), 200), Slope(returns, 200))), 1)",
+    "family": "volatility",
+    "rationale": "Nested volatility is paired with the slope of returns to capture structured acceleration in volatile regimes.",
+    "source": "openai_successful_pattern_mutation",
+    "generation_bucket": "successful_pattern_mutation",
+    "complexity_level": 4
+  },
+  {
+    "name": "liquidity_stability_with_close_rsquare_and_tail_penalty",
+    "formula": "Delay(ZScore(Mul(Mul(Div(Mean(dollar_volume, 60), Add(Std(dollar_volume, 60), 0.000001)), Rsquare(close, 200)), Div(1, Add(Abs(Kurt(returns, 252)), 0.000001)))), 1)",
+    "family": "liquidity_trend_quality",
+    "rationale": "Stable liquidity and smooth price action are retained only when the return tail profile remains controlled.",
+    "source": "openai_crowded_region_complement",
+    "generation_bucket": "crowded_region_complement",
+    "complexity_level": 6
+  },
+  {
+    "name": "gap_reversal_with_close_wma_confirmation",
+    "formula": "Delay(ZScore(Mul(Neg(Div(Sub(open, Delay(close, 1)), Add(Std(close, 20), 0.000001))), WMA(close, 60))), 1)",
+    "family": "gap_reversal",
+    "rationale": "Reversed gaps are confirmed by a weighted price baseline to reduce dependence on the gap leg alone.",
+    "source": "openai_successful_pattern_mutation",
+    "generation_bucket": "successful_pattern_mutation",
+    "complexity_level": 4
+  },
+  {
+    "name": "trend_quality_with_returns_slope_and_tail_filter",
+    "formula": "Delay(ZScore(Mul(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), Slope(returns, 200)), Div(1, Add(Abs(Kurt(returns, 252)), 0.000001)))), 1)",
+    "family": "trend_quality",
+    "rationale": "Trend strength is reinforced by return slope and tempered by tail risk.",
+    "source": "openai_watchlist_repair",
+    "generation_bucket": "watchlist_repair",
+    "complexity_level": 6
+  },
+  {
+    "name": "range_spread_with_smoothness_and_sector_neutralization",
+    "formula": "Delay(ZScore(NeutralizeSector(Mul(Div(Sub(high, low), Add(Std(close, 200), 0.000001)), Rsquare(close, 200)), sector_map)), 1)",
+    "family": "range_trend",
+    "rationale": "Range spread is checked against smoothness and then sector-neutralized for broader cross-sectional use.",
+    "source": "openai_crowded_region_complement",
+    "generation_bucket": "crowded_region_complement",
+    "complexity_level": 6
+  },
+  {
+    "name": "price_smoothness_with_ema_volume_confirmation",
+    "formula": "Delay(ZScore(Mul(Rsquare(close, 200), EMA(volume, 60))), 1)",
+    "family": "stability",
+    "rationale": "Smooth price action is confirmed by smoothed participation to keep the signal simple and robust.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 2
+  },
+  {
+    "name": "cross_sectional_trend_strength_with_volatility_regime",
+    "formula": "Delay(ZScore(Mul(CsRank(Delta(close, 200)), Div(Std(returns, 60), Add(Std(returns, 252), 0.000001)))), 1)",
+    "family": "cross_sectional_price",
+    "rationale": "Cross-sectional trend strength is adjusted by a volatility regime to avoid overreacting to noisy names.",
+    "source": "openai_successful_pattern_mutation",
+    "generation_bucket": "successful_pattern_mutation",
+    "complexity_level": 4
+  },
+  {
+    "name": "liquidity_stability_with_close_slope_confirmation",
+    "formula": "Delay(ZScore(Mul(Div(Mean(dollar_volume, 60), Add(Std(dollar_volume, 60), 0.000001)), Slope(close, 200))), 1)",
+    "family": "liquidity_trend_quality",
+    "rationale": "Stable liquidity is paired with a directional price slope for a more balanced participation signal.",
+    "source": "openai_watchlist_repair",
+    "generation_bucket": "watchlist_repair",
+    "complexity_level": 4
+  },
+  {
+    "name": "trend_quality_with_return_path_smoothness",
+    "formula": "Delay(ZScore(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), Rsquare(returns, 60))), 1)",
+    "family": "trend_quality",
+    "rationale": "Trend strength is supported by how well the recent return path fits a smooth model.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 4
+  },
+  {
+    "name": "gap_reversal_with_return_volatility_penalty",
+    "formula": "Delay(ZScore(Mul(Neg(Div(Sub(open, Delay(close, 1)), Add(Std(close, 20), 0.000001))), Div(1, Add(Std(returns, 252), 0.000001)))), 1)",
+    "family": "gap_reversal",
+    "rationale": "Reversed gap effects are reduced when long-horizon return volatility is excessive.",
+    "source": "openai_successful_pattern_mutation",
+    "generation_bucket": "successful_pattern_mutation",
+    "complexity_level": 4
+  },
+  {
+    "name": "volatility_regime_with_median_price_confirmation",
+    "formula": "Delay(ZScore(Mul(Div(Std(returns, 60), Add(Std(returns, 252), 0.000001)), Med(close, 60))), 1)",
+    "family": "volatility_regime",
+    "rationale": "Relative volatility is paired with a median price level to diversify the confirmation layer.",
+    "source": "openai_crowded_region_complement",
+    "generation_bucket": "crowded_region_complement",
+    "complexity_level": 4
+  },
+  {
+    "name": "price_smoothness_with_return_slope_confirmation",
+    "formula": "Delay(ZScore(Mul(Rsquare(close, 200), Slope(returns, 200))), 1)",
+    "family": "stability",
+    "rationale": "Smooth prices are combined with return slope to separate quiet trends from directionless stability.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 4
+  },
+  {
+    "name": "liquidity_trend_with_volume_ema_and_tail_filter",
+    "formula": "Delay(ZScore(Mul(Mul(Div(Mean(dollar_volume, 60), Add(Std(dollar_volume, 60), 0.000001)), EMA(volume, 60)), Div(1, Add(Abs(Kurt(returns, 252)), 0.000001)))), 1)",
+    "family": "liquidity_trend_quality",
+    "rationale": "Stable liquidity and smoothed participation are retained only when tail risk remains controlled.",
+    "source": "openai_watchlist_repair",
+    "generation_bucket": "watchlist_repair",
+    "complexity_level": 6
+  },
+  {
+    "name": "trend_quality_with_close_ema_confirmation",
+    "formula": "Delay(ZScore(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), EMA(close, 60))), 1)",
+    "family": "trend_quality",
+    "rationale": "Long-horizon trend is confirmed by a smoothed price baseline to reduce noisy breakouts.",
+    "source": "openai_successful_pattern_mutation",
+    "generation_bucket": "successful_pattern_mutation",
+    "complexity_level": 4
+  },
+  {
+    "name": "range_midpoint_deviation_with_volume_slope",
+    "formula": "Delay(ZScore(Mul(Div(Sub(close, Div(Add(high, low), 2)), Add(Std(returns, 60), 0.000001)), Slope(volume, 60))), 1)",
+    "family": "range_trend",
+    "rationale": "Midpoint deviation is confirmed by the slope of participation rather than a direct interaction with volume level.",
+    "source": "openai_crowded_region_complement",
+    "generation_bucket": "crowded_region_complement",
+    "complexity_level": 4
+  },
+  {
+    "name": "volatility_of_volatility_with_median_filter",
+    "formula": "Delay(ZScore(Mul(Std(Std(returns, 20), 200), Med(returns, 60))), 1)",
+    "family": "volatility",
+    "rationale": "Nested volatility is tempered by a median return filter to favor steadier volatility regimes.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 4
+  },
+  {
+    "name": "cross_sectional_smooth_price_with_volatility_penalty",
+    "formula": "Delay(ZScore(Mul(CsRank(Rsquare(close, 200)), Div(1, Add(Std(returns, 20), 0.000001)))), 1)",
+    "family": "cross_sectional_price",
+    "rationale": "Cross-sectional smoothness is penalized by volatility to improve robustness across names.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 4
+  },
+  {
+    "name": "trend_quality_with_volume_median_confirmation",
+    "formula": "Delay(ZScore(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), Med(volume, 60))), 1)",
+    "family": "trend_quality",
+    "rationale": "Long-horizon trend is confirmed by a median participation level instead of raw volume dynamics.",
+    "source": "openai_successful_pattern_mutation",
+    "generation_bucket": "successful_pattern_mutation",
+    "complexity_level": 4
+  },
+  {
+    "name": "gap_reversal_with_median_price_filter",
+    "formula": "Delay(ZScore(Mul(Neg(Div(Sub(open, Delay(close, 1)), Add(Std(close, 20), 0.000001))), Med(close, 60))), 1)",
+    "family": "gap_reversal",
+    "rationale": "Reversed gap behavior is kept only when the median price baseline supports the setup.",
+    "source": "openai_watchlist_repair",
+    "generation_bucket": "watchlist_repair",
+    "complexity_level": 4
+  },
+  {
+    "name": "liquidity_stability_with_ema_close_confirmation",
+    "formula": "Delay(ZScore(Mul(Div(Mean(dollar_volume, 60), Add(Std(dollar_volume, 60), 0.000001)), EMA(close, 60))), 1)",
+    "family": "liquidity_trend_quality",
+    "rationale": "Stable liquidity is combined with smoothed price confirmation for a more balanced participation signal.",
+    "source": "openai_crowded_region_complement",
+    "generation_bucket": "crowded_region_complement",
+    "complexity_level": 4
+  },
+  {
+    "name": "price_smoothness_with_return_median_confirmation",
+    "formula": "Delay(ZScore(Mul(Rsquare(close, 200), Med(returns, 60))), 1)",
+    "family": "stability",
+    "rationale": "Smooth price paths are confirmed by the median return environment to reduce false stability signals.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 2
+  },
+  {
+    "name": "trend_quality_with_sector_neutralized_close_strength",
+    "formula": "Delay(ZScore(NeutralizeSector(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), CsRank(close)), sector_map)), 1)",
+    "family": "trend_quality",
+    "rationale": "Trend strength is combined with cross-sectional price strength and sector-neutralized for broader comparability.",
+    "source": "openai_watchlist_repair",
+    "generation_bucket": "watchlist_repair",
+    "complexity_level": 6
+  },
+  {
+    "name": "range_spread_with_return_path_smoothness",
+    "formula": "Delay(ZScore(Mul(Div(Sub(high, low), Add(Std(close, 200), 0.000001)), Rsquare(returns, 60))), 1)",
+    "family": "range_trend",
+    "rationale": "Wide ranges are supported by a smooth return path to avoid purely noisy expansions.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 4
+  },
+  {
+    "name": "volatility_of_volatility_with_sector_neutralization",
+    "formula": "Delay(ZScore(NeutralizeSector(Mul(Std(Std(returns, 20), 200), Rsquare(close, 200)), sector_map)), 1)",
+    "family": "volatility",
+    "rationale": "Nested volatility and smoothness are sector-neutralized to reduce structural industry bias.",
+    "source": "openai_crowded_region_complement",
+    "generation_bucket": "crowded_region_complement",
+    "complexity_level": 6
+  },
+  {
+    "name": "cross_sectional_range_strength_with_tail_filter",
+    "formula": "Delay(ZScore(Mul(CsRank(Sub(high, low)), Div(1, Add(Abs(Skew(returns, 252)), 0.000001)))), 1)",
+    "family": "cross_sectional_volatility",
+    "rationale": "Cross-sectional range strength is filtered by return skew to avoid unstable range-driven names.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 4
+  },
+  {
+    "name": "liquidity_trend_with_volume_rsquare_and_tail_penalty",
+    "formula": "Delay(ZScore(Mul(Mul(Div(Mean(dollar_volume, 60), Add(Std(dollar_volume, 60), 0.000001)), Rsquare(volume, 60)), Div(1, Add(Abs(Kurt(returns, 252)), 0.000001)))), 1)",
+    "family": "liquidity_trend_quality",
+    "rationale": "Stable liquidity and smooth volume paths are combined with a tail-risk penalty for robustness.",
+    "source": "openai_successful_pattern_mutation",
+    "generation_bucket": "successful_pattern_mutation",
+    "complexity_level": 6
+  },
+  {
+    "name": "gap_reversal_with_returns_median_filter",
+    "formula": "Delay(ZScore(Mul(Neg(Div(Sub(open, Delay(close, 1)), Add(Std(close, 20), 0.000001))), Med(returns, 60))), 1)",
+    "family": "gap_reversal",
+    "rationale": "Reversed opening gaps are retained only when the median return environment is supportive.",
+    "source": "openai_watchlist_repair",
+    "generation_bucket": "watchlist_repair",
+    "complexity_level": 4
+  },
+  {
+    "name": "trend_quality_with_close_slope_and_volume_ema",
+    "formula": "Delay(ZScore(Mul(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), Slope(close, 200)), EMA(volume, 60))), 1)",
+    "family": "trend_quality",
+    "rationale": "Trend strength is reinforced by both price slope and smoothed participation.",
+    "source": "openai_crowded_region_complement",
+    "generation_bucket": "crowded_region_complement",
+    "complexity_level": 6
+  },
+  {
+    "name": "price_smoothness_with_volatility_penalty",
+    "formula": "Delay(ZScore(Div(Rsquare(close, 200), Add(Std(returns, 20), 0.000001))), 1)",
+    "family": "stability",
+    "rationale": "Price smoothness is directly penalized by recent volatility to create a compact stability signal.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 2
+  },
+  {
+    "name": "range_midpoint_deviation_with_return_slope_confirmation",
+    "formula": "Delay(ZScore(Mul(Div(Sub(close, Div(Add(high, low), 2)), Add(Std(returns, 60), 0.000001)), Slope(returns, 200))), 1)",
+    "family": "range_trend",
+    "rationale": "Midpoint deviation is confirmed by return slope to separate true movement from range noise.",
+    "source": "openai_successful_pattern_mutation",
+    "generation_bucket": "successful_pattern_mutation",
+    "complexity_level": 4
+  },
+  {
+    "name": "volatility_regime_with_median_return_filter",
+    "formula": "Delay(ZScore(Mul(Div(Std(returns, 60), Add(Std(returns, 252), 0.000001)), Med(returns, 60))), 1)",
+    "family": "volatility_regime",
+    "rationale": "Relative volatility is kept only when the median return environment remains coherent.",
+    "source": "openai_watchlist_repair",
+    "generation_bucket": "watchlist_repair",
+    "complexity_level": 4
+  },
+  {
+    "name": "liquidity_stability_with_volume_rsquare_confirmation",
+    "formula": "Delay(ZScore(Mul(Div(Mean(dollar_volume, 60), Add(Std(dollar_volume, 60), 0.000001)), Rsquare(volume, 60))), 1)",
+    "family": "liquidity_trend_quality",
+    "rationale": "Stable turnover is paired with smooth volume behavior to improve participation quality.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 4
+  },
+  {
+    "name": "trend_quality_with_close_median_confirmation",
+    "formula": "Delay(ZScore(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), Med(close, 60))), 1)",
+    "family": "trend_quality",
+    "rationale": "Trend strength is confirmed by the median price level to diversify the regime filter.",
+    "source": "openai_successful_pattern_mutation",
+    "generation_bucket": "successful_pattern_mutation",
+    "complexity_level": 4
+  },
+  {
+    "name": "gap_reversal_with_return_slope_confirmation",
+    "formula": "Delay(ZScore(Mul(Neg(Div(Sub(open, Delay(close, 1)), Add(Std(close, 20), 0.000001))), Slope(returns, 200))), 1)",
+    "family": "gap_reversal",
+    "rationale": "Reversed gaps are confirmed by return slope to keep only setups with directional follow-through.",
+    "source": "openai_watchlist_repair",
+    "generation_bucket": "watchlist_repair",
+    "complexity_level": 4
+  },
+  {
+    "name": "cross_sectional_close_strength_with_range_filter",
+    "formula": "Delay(ZScore(Mul(CsRank(close), TsRank(Sub(high, low), 60))), 1)",
+    "family": "cross_sectional_price",
+    "rationale": "Cross-sectional close strength is filtered by relative range activity to add a non-return confirmation layer.",
+    "source": "openai_crowded_region_complement",
+    "generation_bucket": "crowded_region_complement",
+    "complexity_level": 2
+  },
+  {
+    "name": "volatility_of_volatility_with_close_ema",
+    "formula": "Delay(ZScore(Mul(Std(Std(returns, 20), 200), EMA(close, 60))), 1)",
+    "family": "volatility",
+    "rationale": "Nested volatility is combined with smoothed price confirmation to avoid pure volatility chasing.",
+    "source": "openai_successful_pattern_mutation",
+    "generation_bucket": "successful_pattern_mutation",
+    "complexity_level": 4
+  },
+  {
+    "name": "liquidity_trend_with_close_slope_and_tail_filter",
+    "formula": "Delay(ZScore(Mul(Mul(Div(Mean(dollar_volume, 60), Add(Std(dollar_volume, 60), 0.000001)), Slope(close, 200)), Div(1, Add(Abs(Kurt(returns, 252)), 0.000001)))), 1)",
+    "family": "liquidity_trend_quality",
+    "rationale": "Stable liquidity and price slope are retained only when tail risk remains limited.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 6
+  },
+  {
+    "name": "price_smoothness_with_cross_sectional_strength",
+    "formula": "Delay(ZScore(Mul(Rsquare(close, 200), CsRank(close))), 1)",
+    "family": "stability",
+    "rationale": "Smoothness is combined with cross-sectional strength to capture orderly names with relative support.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 2
+  },
+  {
+    "name": "trend_quality_with_return_ema_confirmation",
+    "formula": "Delay(ZScore(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), EMA(returns, 60))), 1)",
+    "family": "trend_quality",
+    "rationale": "Long-horizon trend is confirmed by smoothed return behavior instead of raw return shifts.",
+    "source": "openai_successful_pattern_mutation",
+    "generation_bucket": "successful_pattern_mutation",
+    "complexity_level": 4
+  },
+  {
+    "name": "gap_reversal_with_volume_ema_and_tail_filter",
+    "formula": "Delay(ZScore(Mul(Mul(Neg(Div(Sub(open, Delay(close, 1)), Add(Std(close, 20), 0.000001))), EMA(volume, 60)), Div(1, Add(Abs(Kurt(returns, 252)), 0.000001)))), 1)",
+    "family": "gap_reversal",
+    "rationale": "Reversed gap behavior is confirmed by smoothed participation and filtered by tail risk.",
+    "source": "openai_watchlist_repair",
+    "generation_bucket": "watchlist_repair",
+    "complexity_level": 6
+  },
+  {
+    "name": "volatility_regime_with_close_wma_confirmation",
+    "formula": "Delay(ZScore(Mul(Div(Std(returns, 60), Add(Std(returns, 252), 0.000001)), WMA(close, 60))), 1)",
+    "family": "volatility_regime",
+    "rationale": "Relative volatility is combined with a weighted price baseline to sharpen active regime detection.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 4
+  },
+  {
+    "name": "cross_sectional_range_strength_with_smoothness_filter",
+    "formula": "Delay(ZScore(Mul(CsRank(Sub(high, low)), Div(1, Add(Std(close, 200), 0.000001)))), 1)",
+    "family": "cross_sectional_volatility",
+    "rationale": "Cross-sectional range strength is tempered by price smoothness to avoid noisy range signals.",
+    "source": "openai_crowded_region_complement",
+    "generation_bucket": "crowded_region_complement",
+    "complexity_level": 2
+  },
+  {
+    "name": "trend_quality_with_volume_rsquare_confirmation",
+    "formula": "Delay(ZScore(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), Rsquare(volume, 60))), 1)",
+    "family": "trend_quality",
+    "rationale": "Trend strength is confirmed by smooth volume behavior rather than direct price-volume interaction.",
+    "source": "openai_successful_pattern_mutation",
+    "generation_bucket": "successful_pattern_mutation",
+    "complexity_level": 4
+  },
+  {
+    "name": "liquidity_stability_with_median_price_confirmation",
+    "formula": "Delay(ZScore(Mul(Div(Mean(dollar_volume, 60), Add(Std(dollar_volume, 60), 0.000001)), Med(close, 60))), 1)",
+    "family": "liquidity_trend_quality",
+    "rationale": "Stable liquidity is combined with a median price anchor for a more stable participation signal.",
+    "source": "openai_watchlist_repair",
+    "generation_bucket": "watchlist_repair",
+    "complexity_level": 4
+  },
+  {
+    "name": "price_smoothness_with_return_ema_confirmation",
+    "formula": "Delay(ZScore(Mul(Rsquare(close, 200), EMA(returns, 60))), 1)",
+    "family": "stability",
+    "rationale": "Smooth price action is combined with smoothed returns to refine stability detection.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 2
+  },
+  {
+    "name": "range_midpoint_deviation_with_close_ema_confirmation",
+    "formula": "Delay(ZScore(Mul(Div(Sub(close, Div(Add(high, low), 2)), Add(Std(returns, 60), 0.000001)), EMA(close, 60))), 1)",
+    "family": "range_trend",
+    "rationale": "Midpoint deviation is confirmed by a smoothed price baseline to reduce range noise.",
+    "source": "openai_successful_pattern_mutation",
+    "generation_bucket": "successful_pattern_mutation",
+    "complexity_level": 4
+  },
+  {
+    "name": "volatility_of_volatility_with_median_price_confirmation",
+    "formula": "Delay(ZScore(Mul(Std(Std(returns, 20), 200), Med(close, 60))), 1)",
+    "family": "volatility",
+    "rationale": "Nested volatility is paired with a median price baseline for a more disciplined regime signal.",
+    "source": "openai_crowded_region_complement",
+    "generation_bucket": "crowded_region_complement",
+    "complexity_level": 4
+  },
+  {
+    "name": "trend_quality_with_sector_neutralized_volume_stability",
+    "formula": "Delay(ZScore(NeutralizeSector(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), Div(Mean(volume, 60), Add(Std(volume, 60), 0.000001))), sector_map)), 1)",
+    "family": "trend_quality",
+    "rationale": "Trend strength is paired with stable volume participation and sector-neutralized for cross-sector comparability.",
+    "source": "openai_watchlist_repair",
+    "generation_bucket": "watchlist_repair",
+    "complexity_level": 6
+  },
+  {
+    "name": "liquidity_trend_with_volume_slope_and_smoothness",
+    "formula": "Delay(ZScore(Mul(Mul(Div(Mean(dollar_volume, 60), Add(Std(dollar_volume, 60), 0.000001)), Slope(volume, 60)), Rsquare(close, 200))), 1)",
+    "family": "liquidity_trend_quality",
+    "rationale": "Stable liquidity and volume improvement are supported by smooth price structure.",
+    "source": "openai_successful_pattern_mutation",
+    "generation_bucket": "successful_pattern_mutation",
+    "complexity_level": 6
+  },
+  {
+    "name": "cross_sectional_smooth_price_with_tail_filter",
+    "formula": "Delay(ZScore(Mul(CsRank(Rsquare(close, 200)), Div(1, Add(Abs(Kurt(returns, 252)), 0.000001)))), 1)",
+    "family": "cross_sectional_price",
+    "rationale": "Cross-sectional smoothness is filtered by tail risk to avoid unstable smooth-price names.",
+    "source": "openai_new_formula",
+    "generation_bucket": "new_formula",
+    "complexity_level": 4
+  },
+  {
+    "name": "gap_reversal_with_volume_stability_confirmation",
+    "formula": "Delay(ZScore(Mul(Neg(Div(Sub(open, Delay(close, 1)), Add(Std(close, 20), 0.000001))), Div(Mean(volume, 60), Add(Std(volume, 60), 0.000001)))), 1)",
+    "family": "gap_reversal",
+    "rationale": "Reversed gap behavior is confirmed by stable participation rather than raw volume shocks.",
+    "source": "openai_watchlist_repair",
+    "generation_bucket": "watchlist_repair",
+    "complexity_level": 4
+  }
+]

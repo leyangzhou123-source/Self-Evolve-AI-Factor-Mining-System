@@ -1,0 +1,166 @@
+[
+  {
+    "component_id": "component_001",
+    "component": "Delta(close, 200)",
+    "component_type": "formula_component",
+    "operators": [
+      "Delta"
+    ],
+    "fields": [
+      "close"
+    ],
+    "parallel_operator_suggestions": [
+      {
+        "operator": "Delta",
+        "parallel_operators": [
+          "Delay",
+          "Slope",
+          "Resi"
+        ]
+      }
+    ],
+    "worked_examples": [
+      "Delay(ZScore(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), EMA(returns, 60))), 1)",
+      "Delay(ZScore(Mul(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), Slope(close, 200)), EMA(volume, 60))), 1)",
+      "Delay(ZScore(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), Rsquare(volume, 60))), 1)",
+      "Delay(ZScore(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), Rsquare(returns, 200))), 1)",
+      "Delay(ZScore(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), Slope(returns, 200))), 1)"
+    ],
+    "evidence": {
+      "n_admitted": 5,
+      "avg_valid_ic": 0.015956
+    },
+    "usage_hints": [
+      "reuse as a component inside a simple combination before escalating complexity",
+      "test parallel operators one at a time to isolate which component carries signal"
+    ],
+    "writer": "deterministic_fallback"
+  },
+  {
+    "component_id": "component_004",
+    "component": "Rsquare(close, 200)",
+    "component_type": "trend_regression",
+    "operators": [
+      "Rsquare"
+    ],
+    "fields": [
+      "close"
+    ],
+    "parallel_operator_suggestions": [],
+    "worked_examples": [
+      "Delay(ZScore(Mul(Rsquare(close, 200), EMA(returns, 60))), 1)",
+      "Delay(ZScore(Mul(Neg(Div(Sub(open, Delay(close, 1)), Add(Std(close, 20), 0.000001))), Rsquare(close, 200))), 1)",
+      "Delay(ZScore(Mul(Rsquare(close, 200), Med(returns, 60))), 1)",
+      "Delay(ZScore(NeutralizeSector(Mul(Std(Std(returns, 20), 200), Rsquare(close, 200)), sector_map)), 1)"
+    ],
+    "evidence": {
+      "n_admitted": 4,
+      "avg_valid_ic": 0.014482
+    },
+    "usage_hints": [
+      "use to separate reliable trend regimes from noisy residual regimes",
+      "test parallel operators one at a time to isolate which component carries signal"
+    ],
+    "writer": "deterministic_fallback"
+  },
+  {
+    "component_id": "component_002",
+    "component": "Std(returns, 20)",
+    "component_type": "distribution_stat",
+    "operators": [
+      "Std"
+    ],
+    "fields": [
+      "returns"
+    ],
+    "parallel_operator_suggestions": [
+      {
+        "operator": "Std",
+        "parallel_operators": [
+          "Skew",
+          "Kurt",
+          "Med"
+        ]
+      }
+    ],
+    "worked_examples": [
+      "Delay(ZScore(Mul(Std(Std(returns, 20), 200), Med(close, 60))), 1)",
+      "Delay(ZScore(Mul(Std(Std(returns, 20), 200), Slope(returns, 200))), 1)",
+      "Delay(ZScore(NeutralizeSector(Mul(Std(Std(returns, 20), 200), Rsquare(close, 200)), sector_map)), 1)"
+    ],
+    "evidence": {
+      "n_admitted": 3,
+      "avg_valid_ic": -0.006806
+    },
+    "usage_hints": [
+      "reuse as a component inside a simple combination before escalating complexity",
+      "test parallel operators one at a time to isolate which component carries signal"
+    ],
+    "writer": "deterministic_fallback"
+  },
+  {
+    "component_id": "component_003",
+    "component": "Slope(close, 200)",
+    "component_type": "trend_regression",
+    "operators": [
+      "Slope"
+    ],
+    "fields": [
+      "close"
+    ],
+    "parallel_operator_suggestions": [
+      {
+        "operator": "Slope",
+        "parallel_operators": [
+          "Rsquare",
+          "Resi"
+        ]
+      }
+    ],
+    "worked_examples": [
+      "Delay(ZScore(Mul(Mul(Div(Delta(close, 200), Add(Std(close, 200), 0.000001)), Slope(close, 200)), EMA(volume, 60))), 1)"
+    ],
+    "evidence": {
+      "n_admitted": 1,
+      "avg_valid_ic": 0.017505
+    },
+    "usage_hints": [
+      "use to separate reliable trend regimes from noisy residual regimes",
+      "test parallel operators one at a time to isolate which component carries signal"
+    ],
+    "writer": "deterministic_fallback"
+  },
+  {
+    "component_id": "component_005",
+    "component": "Std(returns, 200)",
+    "component_type": "distribution_stat",
+    "operators": [
+      "Std"
+    ],
+    "fields": [
+      "returns"
+    ],
+    "parallel_operator_suggestions": [
+      {
+        "operator": "Std",
+        "parallel_operators": [
+          "Skew",
+          "Kurt",
+          "Med"
+        ]
+      }
+    ],
+    "worked_examples": [
+      "Delay(ZScore(Mul(Div(Mean(volume, 60), Add(Std(volume, 60), 0.000001)), Div(1, Add(Std(returns, 200), 0.000001)))), 1)"
+    ],
+    "evidence": {
+      "n_admitted": 1,
+      "avg_valid_ic": -0.014978
+    },
+    "usage_hints": [
+      "reuse as a component inside a simple combination before escalating complexity",
+      "test parallel operators one at a time to isolate which component carries signal"
+    ],
+    "writer": "deterministic_fallback"
+  }
+]
